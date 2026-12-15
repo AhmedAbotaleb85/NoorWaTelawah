@@ -14,7 +14,7 @@ class AdsHelper {
 
   static const String interstitialAdUnitId = String.fromEnvironment(
     'ADMOB_INTERSTITIAL_AD_UNIT_ID',
-    defaultValue: 'ca-app-pub-1517658763567597/9313103910',
+    defaultValue: 'ca-app-pub-1517658763567597/9433536148',
   );
 
   static Future<InitializationStatus> ensureInitialized() {
@@ -27,4 +27,3 @@ class AdsHelper {
     });
   }
 }
-

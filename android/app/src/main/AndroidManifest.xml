@@ -19,7 +19,7 @@
         <!-- ✅ المكان الصحيح لإعدادات AdMob والثيم الخاص بفلاتر (تابعة للـ application مباشرة) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-1517658763567597~8654539076"/>
+            android:value="ca-app-pub-1517658763567597~4783844695"/>
 
         <meta-data
             android:name="io.flutter.embedding.android.NormalTheme"
