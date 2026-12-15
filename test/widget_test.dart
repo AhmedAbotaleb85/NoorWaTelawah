@@ -181,7 +181,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Home screen offers only Quran features', (
+  testWidgets('Home screen offers Quran features and app sharing', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -189,6 +189,7 @@ void main() {
 
     expect(find.text('القرآن للقراءة'), findsOneWidget);
     expect(find.text('المصحف المعلّم'), findsOneWidget);
+    expect(find.text('ادعُ أحبابك إلى الخير'), findsOneWidget);
     expect(find.byType(AdBannerBar), findsOneWidget);
     expect(find.text('أذكار اليوم'), findsNothing);
     expect(find.text('مواقيت الصلاة'), findsNothing);

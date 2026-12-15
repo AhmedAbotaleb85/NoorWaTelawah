@@ -1,3 +1,5 @@
+import 'package:azkaralyoum/utils/app_colors.dart';
+import 'package:azkaralyoum/utils/app_share.dart';
 import 'package:azkaralyoum/utils/notifications_helper.dart';
 import 'package:azkaralyoum/utils/theme_controller.dart';
 import 'package:azkaralyoum/widgets/ad_banner_bar.dart';
@@ -24,11 +26,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'https://play.google.com/store/apps/details?id=$_packageName';
   static const String _developerPageUrl =
       'https://play.google.com/store/apps/developer?id=Gdary';
-
-  // ألوان التطبيق
-  static const Color _bgDark = Color(0xFF111A18);
-  static const Color _bgMedium = Color(0xFF1B2924);
-  static const Color _bgLight = Color(0xFF30423A);
 
   @override
   void initState() {
@@ -86,9 +83,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _shareApp() async {
-    // مشاركة التطبيق
-    await _launchUrl(
-      'https://play.google.com/store/apps/details?id=$_packageName',
+    await AppShare.shareText(
+      'تطبيق نُورٌ وَتِلَاوَة - رفيقك  اليومي 🌿\n'
+      'يضم القرآن الكريم، قرآءة استماع.\n\n'
+      'حمّل التطبيق من هنا:\n$_playStoreUrl',
+      subject: 'شارك تطبيق نُورٌ وَتِلَاوَة',
     );
   }
 
@@ -100,8 +99,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ تم تفعيل إشعارات الأذكار'),
-            backgroundColor: Colors.green,
+            content: Text('تم تفعيل إشعارات الأذكار'),
+            backgroundColor: AppColors.turquoiseDeep,
             duration: Duration(seconds: 2),
           ),
         );
@@ -113,7 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('تم إيقاف إشعارات الأذكار'),
-            backgroundColor: Colors.orange,
+            backgroundColor: AppColors.navy,
             duration: Duration(seconds: 2),
           ),
         );
@@ -130,133 +129,128 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final themeController = widget.themeController;
     final isDarkMode = themeController.isDarkMode;
-    final backgroundColor = isDarkMode ? _bgDark : const Color(0xFFF6F7F2);
-    final appBarColor = isDarkMode ? _bgMedium : const Color(0xFFEAF0E9);
-    final foregroundColor = isDarkMode ? Colors.white : const Color(0xFF233B34);
+    final backgroundColor = isDarkMode
+        ? AppColors.nightNavy
+        : AppColors.warmPaper;
     final mutedForegroundColor = isDarkMode
-        ? Colors.white.withValues(alpha: 0.55)
-        : const Color(0xFF78847F);
+        ? AppColors.mutedNightInk
+        : AppColors.mutedPaperInk;
 
-    return Scaffold(
-      backgroundColor: backgroundColor,
-      appBar: AppBar(
-        backgroundColor: appBarColor,
-        elevation: 0,
-        centerTitle: true,
-        iconTheme: IconThemeData(color: foregroundColor),
-        title: Text(
-          'الإعدادات',
-          style: TextStyle(
-            color: isDarkMode ? Colors.amber : const Color(0xFF174E43),
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: backgroundColor,
+        appBar: AppBar(
+          backgroundColor: AppColors.navy,
+          elevation: 0,
+          centerTitle: true,
+          foregroundColor: AppColors.gold,
+          title: const Text(
+            'الإعدادات',
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
         ),
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: isDarkMode
-                      ? const [_bgDark, _bgMedium, _bgLight]
-                      : const [
-                          Color(0xFFF6F7F2),
-                          Color(0xFFEAF0E9),
-                          Color(0xFFDCE8DF),
-                        ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
+        body: Column(
+          children: [
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: isDarkMode
+                        ? const [AppColors.nightNavy, AppColors.nightSurface]
+                        : const [AppColors.warmPaper, AppColors.goldTint],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
                 ),
-              ),
-              child: ListView(
-                padding: const EdgeInsets.all(20),
-                children: [
-                  // ─── App Icon & Info ───
-                  _buildAppHeader(),
-                  const SizedBox(height: 28),
+                child: ListView(
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    // ─── App Icon & Info ───
+                    _buildAppHeader(),
+                    const SizedBox(height: 28),
 
-                  // ─── إعدادات عامة ───
-                  _buildSectionTitle('إعدادات عامة'),
-                  const SizedBox(height: 10),
-                  _buildToggleTile(
-                    icon: Icons.dark_mode_outlined,
-                    title: 'الوضع الداكن',
-                    subtitle: 'تفعيل المظهر الداكن للتطبيق',
-                    value: isDarkMode,
-                    onChanged: themeController.setDarkMode,
-                  ),
-                  _buildToggleTile(
-                    icon: Icons.notifications_active_outlined,
-                    title: 'إشعارات الأذكار',
-                    subtitle: 'تذكير يومي بنُورٌ وَتِلَاوَة ',
-                    value: _notificationsEnabled,
-                    onChanged: _toggleNotifications,
-                  ),
-                  const SizedBox(height: 24),
+                    // ─── إعدادات عامة ───
+                    _buildSectionTitle('إعدادات عامة'),
+                    const SizedBox(height: 10),
+                    _buildToggleTile(
+                      icon: Icons.dark_mode_outlined,
+                      title: 'الوضع الداكن',
+                      subtitle: 'تفعيل المظهر الداكن للتطبيق',
+                      value: isDarkMode,
+                      onChanged: themeController.setDarkMode,
+                    ),
+                    _buildToggleTile(
+                      icon: Icons.notifications_active_outlined,
+                      title: 'إشعارات الأذكار',
+                      subtitle: 'تذكير يومي بالأذكار',
+                      value: _notificationsEnabled,
+                      onChanged: _toggleNotifications,
+                    ),
+                    const SizedBox(height: 24),
 
-                  // ─── التطبيق ───
-                  _buildSectionTitle('التطبيق'),
-                  const SizedBox(height: 10),
-                  _buildActionTile(
-                    icon: Icons.system_update_outlined,
-                    title: 'تحديث التطبيق',
-                    subtitle: 'تحقق من وجود تحديثات جديدة',
-                    iconColor: const Color(0xFF70B58D),
-                    onTap: _updateApp,
-                  ),
-                  _buildActionTile(
-                    icon: Icons.star_outline_rounded,
-                    title: 'قيّم التطبيق',
-                    subtitle: 'ساعدنا بتقييمك على Google Play ⭐',
-                    iconColor: Colors.amber,
-                    onTap: _rateApp,
-                  ),
-                  _buildActionTile(
-                    icon: Icons.apps_outlined,
-                    title: 'تطبيقاتنا الأخرى',
-                    subtitle: 'استكشف باقي تطبيقاتنا',
-                    iconColor: Colors.greenAccent,
-                    onTap: _moreApps,
-                  ),
-                  _buildActionTile(
-                    icon: Icons.share_outlined,
-                    title: 'شارك التطبيق',
-                    subtitle: 'شارك التطبيق مع أصدقائك',
-                    iconColor: Colors.orangeAccent,
-                    onTap: _shareApp,
-                  ),
-                  const SizedBox(height: 24),
+                    // ─── التطبيق ───
+                    _buildSectionTitle('التطبيق'),
+                    const SizedBox(height: 10),
+                    _buildActionTile(
+                      icon: Icons.system_update_outlined,
+                      title: 'تحديث التطبيق',
+                      subtitle: 'تحقق من وجود تحديثات جديدة',
+                      iconColor: AppColors.turquoiseDeep,
+                      onTap: _updateApp,
+                    ),
+                    _buildActionTile(
+                      icon: Icons.star_outline_rounded,
+                      title: 'قيّم التطبيق',
+                      subtitle: 'ساعدنا بتقييمك على Google Play ⭐',
+                      iconColor: AppColors.gold,
+                      onTap: _rateApp,
+                    ),
+                    _buildActionTile(
+                      icon: Icons.apps_outlined,
+                      title: 'تطبيقاتنا الأخرى',
+                      subtitle: 'استكشف باقي تطبيقاتنا',
+                      iconColor: AppColors.turquoiseBright,
+                      onTap: _moreApps,
+                    ),
+                    _buildActionTile(
+                      icon: Icons.share_outlined,
+                      title: 'شارك التطبيق',
+                      subtitle: 'شارك التطبيق مع أصدقائك',
+                      iconColor: AppColors.gold,
+                      onTap: _shareApp,
+                    ),
+                    const SizedBox(height: 24),
 
-                  // ─── معلومات ───
-                  _buildSectionTitle('معلومات'),
-                  const SizedBox(height: 10),
-                  _buildInfoTile(
-                    icon: Icons.info_outline,
-                    title: 'الإصدار',
-                    trailing: '1.1.0',
-                  ),
-                  const SizedBox(height: 30),
+                    // ─── معلومات ───
+                    _buildSectionTitle('معلومات'),
+                    const SizedBox(height: 10),
+                    _buildInfoTile(
+                      icon: Icons.info_outline,
+                      title: 'الإصدار',
+                      trailing: '1.0.0',
+                    ),
+                    const SizedBox(height: 30),
 
-                  // ─── Footer ───
-                  Center(
-                    child: Text(
-                      'أذكار اليوم © ${DateTime.now().year}',
-                      style: TextStyle(
-                        color: mutedForegroundColor.withValues(alpha: 0.7),
-                        fontSize: 12,
+                    // ─── Footer ───
+                    Center(
+                      child: Text(
+                        'نُورٌ وَتِلَاوَة © ${DateTime.now().year}',
+                        style: TextStyle(
+                          color: mutedForegroundColor.withValues(alpha: 0.7),
+                          fontSize: 12,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                ],
+                    const SizedBox(height: 16),
+                  ],
+                ),
               ),
             ),
-          ),
-          // Banner Ad
-          AdBannerBar(backgroundColor: backgroundColor),
-        ],
+            // Banner Ad
+            AdBannerBar(backgroundColor: backgroundColor),
+          ],
+        ),
       ),
     );
   }
@@ -265,6 +259,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildAppHeader() {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final mutedColor = isDarkMode
+        ? AppColors.mutedNightInk
+        : AppColors.mutedPaperInk;
 
     return Column(
       children: [
@@ -275,7 +272,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: Colors.amber.withValues(alpha: 0.2),
+                color: AppColors.gold.withValues(alpha: 0.2),
                 blurRadius: 20,
                 spreadRadius: 2,
               ),
@@ -288,12 +285,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => Container(
                 decoration: BoxDecoration(
-                  color: _bgMedium,
+                  color: AppColors.navy,
                   borderRadius: BorderRadius.circular(22),
                 ),
                 child: const Icon(
                   Icons.mosque_outlined,
-                  color: Colors.amber,
+                  color: AppColors.gold,
                   size: 48,
                 ),
               ),
@@ -301,33 +298,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
         const SizedBox(height: 14),
-        const Text(
-          'أذكار اليوم',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+        Text(
+          'نُورٌ وَتِلَاوَة',
+          style: TextStyle(
+            color: isDarkMode ? AppColors.nightInk : AppColors.paperInk,
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
-          'نُورٌ وَتِلَاوَة ',
-          style: TextStyle(
-            color: isDarkMode
-                ? Colors.white.withValues(alpha: 0.5)
-                : const Color(0xFF78847F),
-            fontSize: 14,
-          ),
+          'رفيقك المسلم اليومي',
+          style: TextStyle(color: mutedColor, fontSize: 14),
         ),
       ],
     );
   }
 
   Widget _buildSectionTitle(String title) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-
     return Align(
       alignment: Alignment.centerRight,
       child: Text(
         title,
         style: TextStyle(
-          color: isDarkMode ? Colors.amber.shade300 : const Color(0xFF28745D),
+          color: AppColors.gold,
           fontSize: 16,
           fontWeight: FontWeight.bold,
         ),
@@ -344,12 +338,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final cardColor = isDarkMode
-        ? _bgMedium.withValues(alpha: 0.7)
-        : Colors.white;
-    final textColor = isDarkMode ? Colors.white : const Color(0xFF233B34);
+        ? AppColors.nightSurface
+        : AppColors.paperSurface;
+    final textColor = isDarkMode ? AppColors.nightInk : AppColors.paperInk;
     final subtitleColor = isDarkMode
-        ? Colors.white.withValues(alpha: 0.5)
-        : const Color(0xFF78847F);
+        ? AppColors.mutedNightInk
+        : AppColors.mutedPaperInk;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -357,7 +351,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         color: cardColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: _bgLight.withValues(alpha: 0.15)),
+          side: BorderSide(
+            color: (isDarkMode ? AppColors.gold : AppColors.navy).withValues(
+              alpha: 0.12,
+            ),
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: ListTile(
@@ -408,12 +406,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final cardColor = isDarkMode
-        ? _bgMedium.withValues(alpha: 0.7)
-        : Colors.white;
-    final textColor = isDarkMode ? Colors.white : const Color(0xFF233B34);
+        ? AppColors.nightSurface
+        : AppColors.paperSurface;
+    final textColor = isDarkMode ? AppColors.nightInk : AppColors.paperInk;
     final subtitleColor = isDarkMode
-        ? Colors.white.withValues(alpha: 0.5)
-        : const Color(0xFF78847F);
+        ? AppColors.mutedNightInk
+        : AppColors.mutedPaperInk;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -421,7 +419,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         color: cardColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: _bgLight.withValues(alpha: 0.15)),
+          side: BorderSide(
+            color: (isDarkMode ? AppColors.gold : AppColors.navy).withValues(
+              alpha: 0.12,
+            ),
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: ListTile(
@@ -433,10 +435,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: Colors.amber.withValues(alpha: 0.12),
+              color: AppColors.gold.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: Colors.amber, size: 22),
+            child: Icon(icon, color: AppColors.gold, size: 22),
           ),
           title: Text(
             title,
@@ -455,8 +457,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           trailing: Switch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: Colors.amber,
-            activeTrackColor: Colors.amber.withValues(alpha: 0.3),
+            activeThumbColor: AppColors.gold,
+            activeTrackColor: AppColors.gold.withValues(alpha: 0.3),
           ),
         ),
       ),
@@ -470,9 +472,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final cardColor = isDarkMode
-        ? _bgMedium.withValues(alpha: 0.7)
-        : Colors.white;
-    final textColor = isDarkMode ? Colors.white : const Color(0xFF233B34);
+        ? AppColors.nightSurface
+        : AppColors.paperSurface;
+    final textColor = isDarkMode ? AppColors.nightInk : AppColors.paperInk;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -480,7 +482,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         color: cardColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: _bgLight.withValues(alpha: 0.15)),
+          side: BorderSide(
+            color: (isDarkMode ? AppColors.gold : AppColors.navy).withValues(
+              alpha: 0.12,
+            ),
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: ListTile(
@@ -492,20 +498,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color:
-                  (isDarkMode
-                          ? const Color(0xFF8DC9AD)
-                          : const Color(0xFF4F8D70))
-                      .withValues(alpha: 0.12),
+              color: AppColors.gold.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              icon,
-              color: isDarkMode
-                  ? const Color(0xFF8DC9AD)
-                  : const Color(0xFF4F8D70),
-              size: 22,
-            ),
+            child: Icon(icon, color: AppColors.gold, size: 22),
           ),
           title: Text(
             title,
@@ -520,8 +516,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             trailing,
             style: TextStyle(
               color: isDarkMode
-                  ? Colors.white.withValues(alpha: 0.5)
-                  : const Color(0xFF78847F),
+                  ? AppColors.mutedNightInk
+                  : AppColors.mutedPaperInk,
               fontSize: 14,
             ),
           ),

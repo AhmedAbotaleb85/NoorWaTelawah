@@ -60,7 +60,7 @@ class AzkarApp extends StatelessWidget {
           fontFamily: 'Cairo',
         ),
         themeMode: themeController.themeMode,
-        home: const SplashScreen(),
+        home: SplashScreen(themeController: themeController),
       ),
     );
   }

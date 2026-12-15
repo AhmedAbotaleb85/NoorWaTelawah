@@ -1,16 +1,21 @@
 import 'dart:async';
 
+import 'package:azkaralyoum/screens/profile_screen.dart';
 import 'package:azkaralyoum/screens/quran_husary_moalim_screen.dart';
 import 'package:azkaralyoum/screens/quran_screen.dart';
 import 'package:azkaralyoum/utils/ads_helper.dart';
 import 'package:azkaralyoum/utils/app_colors.dart';
+import 'package:azkaralyoum/utils/theme_controller.dart';
 import 'package:azkaralyoum/widgets/ad_banner_bar.dart';
+import 'package:azkaralyoum/widgets/share_app_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({this.themeController, super.key});
+
+  final ThemeController? themeController;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -19,10 +24,14 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   InterstitialAd? _interstitialAd;
   bool _isHandlingExit = false;
+  late final ThemeController _themeController;
+  late final bool _ownsThemeController;
 
   @override
   void initState() {
     super.initState();
+    _ownsThemeController = widget.themeController == null;
+    _themeController = widget.themeController ?? ThemeController();
     WidgetsBinding.instance.addObserver(this);
     unawaited(_loadInterstitialAd());
   }
@@ -31,6 +40,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _interstitialAd?.dispose();
+    if (_ownsThemeController) {
+      _themeController.dispose();
+    }
     super.dispose();
   }
 
@@ -127,6 +139,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             foregroundColor: AppColors.gold,
             centerTitle: true,
             elevation: 0,
+            actions: [
+              IconButton(
+                tooltip: 'الإعدادات',
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () {
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          ProfileScreen(themeController: _themeController),
+                    ),
+                  );
+                },
+              ),
+            ],
             title: const Text(
               'القرآن الكريم',
               style: TextStyle(fontWeight: FontWeight.bold),
@@ -187,6 +213,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 24),
+                    const ShareAppCard(),
                   ],
                 ),
               ),

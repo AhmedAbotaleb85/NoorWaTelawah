@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'package:azkaralyoum/screens/home_screen.dart';
 import 'package:azkaralyoum/utils/app_colors.dart';
+import 'package:azkaralyoum/utils/theme_controller.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  const SplashScreen({this.themeController, super.key});
+
+  final ThemeController? themeController;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -38,7 +41,9 @@ class _SplashScreenState extends State<SplashScreen>
     _navigationTimer = Timer(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
+        MaterialPageRoute(
+          builder: (_) => HomeScreen(themeController: widget.themeController),
+        ),
       );
     });
   }
