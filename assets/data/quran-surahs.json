@@ -1,0 +1,800 @@
+[
+  {
+    "number": 1,
+    "start": 0,
+    "verses": 7,
+    "name": "الفاتحة",
+    "type": "Meccan"
+  },
+  {
+    "number": 2,
+    "start": 7,
+    "verses": 286,
+    "name": "البقرة",
+    "type": "Medinan"
+  },
+  {
+    "number": 3,
+    "start": 293,
+    "verses": 200,
+    "name": "آل عمران",
+    "type": "Medinan"
+  },
+  {
+    "number": 4,
+    "start": 493,
+    "verses": 176,
+    "name": "النساء",
+    "type": "Medinan"
+  },
+  {
+    "number": 5,
+    "start": 669,
+    "verses": 120,
+    "name": "المائدة",
+    "type": "Medinan"
+  },
+  {
+    "number": 6,
+    "start": 789,
+    "verses": 165,
+    "name": "الأنعام",
+    "type": "Meccan"
+  },
+  {
+    "number": 7,
+    "start": 954,
+    "verses": 206,
+    "name": "الأعراف",
+    "type": "Meccan"
+  },
+  {
+    "number": 8,
+    "start": 1160,
+    "verses": 75,
+    "name": "الأنفال",
+    "type": "Medinan"
+  },
+  {
+    "number": 9,
+    "start": 1235,
+    "verses": 129,
+    "name": "التوبة",
+    "type": "Medinan"
+  },
+  {
+    "number": 10,
+    "start": 1364,
+    "verses": 109,
+    "name": "يونس",
+    "type": "Meccan"
+  },
+  {
+    "number": 11,
+    "start": 1473,
+    "verses": 123,
+    "name": "هود",
+    "type": "Meccan"
+  },
+  {
+    "number": 12,
+    "start": 1596,
+    "verses": 111,
+    "name": "يوسف",
+    "type": "Meccan"
+  },
+  {
+    "number": 13,
+    "start": 1707,
+    "verses": 43,
+    "name": "الرعد",
+    "type": "Medinan"
+  },
+  {
+    "number": 14,
+    "start": 1750,
+    "verses": 52,
+    "name": "ابراهيم",
+    "type": "Meccan"
+  },
+  {
+    "number": 15,
+    "start": 1802,
+    "verses": 99,
+    "name": "الحجر",
+    "type": "Meccan"
+  },
+  {
+    "number": 16,
+    "start": 1901,
+    "verses": 128,
+    "name": "النحل",
+    "type": "Meccan"
+  },
+  {
+    "number": 17,
+    "start": 2029,
+    "verses": 111,
+    "name": "الإسراء",
+    "type": "Meccan"
+  },
+  {
+    "number": 18,
+    "start": 2140,
+    "verses": 110,
+    "name": "الكهف",
+    "type": "Meccan"
+  },
+  {
+    "number": 19,
+    "start": 2250,
+    "verses": 98,
+    "name": "مريم",
+    "type": "Meccan"
+  },
+  {
+    "number": 20,
+    "start": 2348,
+    "verses": 135,
+    "name": "طه",
+    "type": "Meccan"
+  },
+  {
+    "number": 21,
+    "start": 2483,
+    "verses": 112,
+    "name": "الأنبياء",
+    "type": "Meccan"
+  },
+  {
+    "number": 22,
+    "start": 2595,
+    "verses": 78,
+    "name": "الحج",
+    "type": "Medinan"
+  },
+  {
+    "number": 23,
+    "start": 2673,
+    "verses": 118,
+    "name": "المؤمنون",
+    "type": "Meccan"
+  },
+  {
+    "number": 24,
+    "start": 2791,
+    "verses": 64,
+    "name": "النور",
+    "type": "Medinan"
+  },
+  {
+    "number": 25,
+    "start": 2855,
+    "verses": 77,
+    "name": "الفرقان",
+    "type": "Meccan"
+  },
+  {
+    "number": 26,
+    "start": 2932,
+    "verses": 227,
+    "name": "الشعراء",
+    "type": "Meccan"
+  },
+  {
+    "number": 27,
+    "start": 3159,
+    "verses": 93,
+    "name": "النمل",
+    "type": "Meccan"
+  },
+  {
+    "number": 28,
+    "start": 3252,
+    "verses": 88,
+    "name": "القصص",
+    "type": "Meccan"
+  },
+  {
+    "number": 29,
+    "start": 3340,
+    "verses": 69,
+    "name": "العنكبوت",
+    "type": "Meccan"
+  },
+  {
+    "number": 30,
+    "start": 3409,
+    "verses": 60,
+    "name": "الروم",
+    "type": "Meccan"
+  },
+  {
+    "number": 31,
+    "start": 3469,
+    "verses": 34,
+    "name": "لقمان",
+    "type": "Meccan"
+  },
+  {
+    "number": 32,
+    "start": 3503,
+    "verses": 30,
+    "name": "السجدة",
+    "type": "Meccan"
+  },
+  {
+    "number": 33,
+    "start": 3533,
+    "verses": 73,
+    "name": "الأحزاب",
+    "type": "Medinan"
+  },
+  {
+    "number": 34,
+    "start": 3606,
+    "verses": 54,
+    "name": "سبإ",
+    "type": "Meccan"
+  },
+  {
+    "number": 35,
+    "start": 3660,
+    "verses": 45,
+    "name": "فاطر",
+    "type": "Meccan"
+  },
+  {
+    "number": 36,
+    "start": 3705,
+    "verses": 83,
+    "name": "يس",
+    "type": "Meccan"
+  },
+  {
+    "number": 37,
+    "start": 3788,
+    "verses": 182,
+    "name": "الصافات",
+    "type": "Meccan"
+  },
+  {
+    "number": 38,
+    "start": 3970,
+    "verses": 88,
+    "name": "ص",
+    "type": "Meccan"
+  },
+  {
+    "number": 39,
+    "start": 4058,
+    "verses": 75,
+    "name": "الزمر",
+    "type": "Meccan"
+  },
+  {
+    "number": 40,
+    "start": 4133,
+    "verses": 85,
+    "name": "غافر",
+    "type": "Meccan"
+  },
+  {
+    "number": 41,
+    "start": 4218,
+    "verses": 54,
+    "name": "فصلت",
+    "type": "Meccan"
+  },
+  {
+    "number": 42,
+    "start": 4272,
+    "verses": 53,
+    "name": "الشورى",
+    "type": "Meccan"
+  },
+  {
+    "number": 43,
+    "start": 4325,
+    "verses": 89,
+    "name": "الزخرف",
+    "type": "Meccan"
+  },
+  {
+    "number": 44,
+    "start": 4414,
+    "verses": 59,
+    "name": "الدخان",
+    "type": "Meccan"
+  },
+  {
+    "number": 45,
+    "start": 4473,
+    "verses": 37,
+    "name": "الجاثية",
+    "type": "Meccan"
+  },
+  {
+    "number": 46,
+    "start": 4510,
+    "verses": 35,
+    "name": "الأحقاف",
+    "type": "Meccan"
+  },
+  {
+    "number": 47,
+    "start": 4545,
+    "verses": 38,
+    "name": "محمد",
+    "type": "Medinan"
+  },
+  {
+    "number": 48,
+    "start": 4583,
+    "verses": 29,
+    "name": "الفتح",
+    "type": "Medinan"
+  },
+  {
+    "number": 49,
+    "start": 4612,
+    "verses": 18,
+    "name": "الحجرات",
+    "type": "Medinan"
+  },
+  {
+    "number": 50,
+    "start": 4630,
+    "verses": 45,
+    "name": "ق",
+    "type": "Meccan"
+  },
+  {
+    "number": 51,
+    "start": 4675,
+    "verses": 60,
+    "name": "الذاريات",
+    "type": "Meccan"
+  },
+  {
+    "number": 52,
+    "start": 4735,
+    "verses": 49,
+    "name": "الطور",
+    "type": "Meccan"
+  },
+  {
+    "number": 53,
+    "start": 4784,
+    "verses": 62,
+    "name": "النجم",
+    "type": "Meccan"
+  },
+  {
+    "number": 54,
+    "start": 4846,
+    "verses": 55,
+    "name": "القمر",
+    "type": "Meccan"
+  },
+  {
+    "number": 55,
+    "start": 4901,
+    "verses": 78,
+    "name": "الرحمن",
+    "type": "Medinan"
+  },
+  {
+    "number": 56,
+    "start": 4979,
+    "verses": 96,
+    "name": "الواقعة",
+    "type": "Meccan"
+  },
+  {
+    "number": 57,
+    "start": 5075,
+    "verses": 29,
+    "name": "الحديد",
+    "type": "Medinan"
+  },
+  {
+    "number": 58,
+    "start": 5104,
+    "verses": 22,
+    "name": "المجادلة",
+    "type": "Medinan"
+  },
+  {
+    "number": 59,
+    "start": 5126,
+    "verses": 24,
+    "name": "الحشر",
+    "type": "Medinan"
+  },
+  {
+    "number": 60,
+    "start": 5150,
+    "verses": 13,
+    "name": "الممتحنة",
+    "type": "Medinan"
+  },
+  {
+    "number": 61,
+    "start": 5163,
+    "verses": 14,
+    "name": "الصف",
+    "type": "Medinan"
+  },
+  {
+    "number": 62,
+    "start": 5177,
+    "verses": 11,
+    "name": "الجمعة",
+    "type": "Medinan"
+  },
+  {
+    "number": 63,
+    "start": 5188,
+    "verses": 11,
+    "name": "المنافقون",
+    "type": "Medinan"
+  },
+  {
+    "number": 64,
+    "start": 5199,
+    "verses": 18,
+    "name": "التغابن",
+    "type": "Medinan"
+  },
+  {
+    "number": 65,
+    "start": 5217,
+    "verses": 12,
+    "name": "الطلاق",
+    "type": "Medinan"
+  },
+  {
+    "number": 66,
+    "start": 5229,
+    "verses": 12,
+    "name": "التحريم",
+    "type": "Medinan"
+  },
+  {
+    "number": 67,
+    "start": 5241,
+    "verses": 30,
+    "name": "الملك",
+    "type": "Meccan"
+  },
+  {
+    "number": 68,
+    "start": 5271,
+    "verses": 52,
+    "name": "القلم",
+    "type": "Meccan"
+  },
+  {
+    "number": 69,
+    "start": 5323,
+    "verses": 52,
+    "name": "الحاقة",
+    "type": "Meccan"
+  },
+  {
+    "number": 70,
+    "start": 5375,
+    "verses": 44,
+    "name": "المعارج",
+    "type": "Meccan"
+  },
+  {
+    "number": 71,
+    "start": 5419,
+    "verses": 28,
+    "name": "نوح",
+    "type": "Meccan"
+  },
+  {
+    "number": 72,
+    "start": 5447,
+    "verses": 28,
+    "name": "الجن",
+    "type": "Meccan"
+  },
+  {
+    "number": 73,
+    "start": 5475,
+    "verses": 20,
+    "name": "المزمل",
+    "type": "Meccan"
+  },
+  {
+    "number": 74,
+    "start": 5495,
+    "verses": 56,
+    "name": "المدثر",
+    "type": "Meccan"
+  },
+  {
+    "number": 75,
+    "start": 5551,
+    "verses": 40,
+    "name": "القيامة",
+    "type": "Meccan"
+  },
+  {
+    "number": 76,
+    "start": 5591,
+    "verses": 31,
+    "name": "الانسان",
+    "type": "Medinan"
+  },
+  {
+    "number": 77,
+    "start": 5622,
+    "verses": 50,
+    "name": "المرسلات",
+    "type": "Meccan"
+  },
+  {
+    "number": 78,
+    "start": 5672,
+    "verses": 40,
+    "name": "النبإ",
+    "type": "Meccan"
+  },
+  {
+    "number": 79,
+    "start": 5712,
+    "verses": 46,
+    "name": "النازعات",
+    "type": "Meccan"
+  },
+  {
+    "number": 80,
+    "start": 5758,
+    "verses": 42,
+    "name": "عبس",
+    "type": "Meccan"
+  },
+  {
+    "number": 81,
+    "start": 5800,
+    "verses": 29,
+    "name": "التكوير",
+    "type": "Meccan"
+  },
+  {
+    "number": 82,
+    "start": 5829,
+    "verses": 19,
+    "name": "الإنفطار",
+    "type": "Meccan"
+  },
+  {
+    "number": 83,
+    "start": 5848,
+    "verses": 36,
+    "name": "المطففين",
+    "type": "Meccan"
+  },
+  {
+    "number": 84,
+    "start": 5884,
+    "verses": 25,
+    "name": "الإنشقاق",
+    "type": "Meccan"
+  },
+  {
+    "number": 85,
+    "start": 5909,
+    "verses": 22,
+    "name": "البروج",
+    "type": "Meccan"
+  },
+  {
+    "number": 86,
+    "start": 5931,
+    "verses": 17,
+    "name": "الطارق",
+    "type": "Meccan"
+  },
+  {
+    "number": 87,
+    "start": 5948,
+    "verses": 19,
+    "name": "الأعلى",
+    "type": "Meccan"
+  },
+  {
+    "number": 88,
+    "start": 5967,
+    "verses": 26,
+    "name": "الغاشية",
+    "type": "Meccan"
+  },
+  {
+    "number": 89,
+    "start": 5993,
+    "verses": 30,
+    "name": "الفجر",
+    "type": "Meccan"
+  },
+  {
+    "number": 90,
+    "start": 6023,
+    "verses": 20,
+    "name": "البلد",
+    "type": "Meccan"
+  },
+  {
+    "number": 91,
+    "start": 6043,
+    "verses": 15,
+    "name": "الشمس",
+    "type": "Meccan"
+  },
+  {
+    "number": 92,
+    "start": 6058,
+    "verses": 21,
+    "name": "الليل",
+    "type": "Meccan"
+  },
+  {
+    "number": 93,
+    "start": 6079,
+    "verses": 11,
+    "name": "الضحى",
+    "type": "Meccan"
+  },
+  {
+    "number": 94,
+    "start": 6090,
+    "verses": 8,
+    "name": "الشرح",
+    "type": "Meccan"
+  },
+  {
+    "number": 95,
+    "start": 6098,
+    "verses": 8,
+    "name": "التين",
+    "type": "Meccan"
+  },
+  {
+    "number": 96,
+    "start": 6106,
+    "verses": 19,
+    "name": "العلق",
+    "type": "Meccan"
+  },
+  {
+    "number": 97,
+    "start": 6125,
+    "verses": 5,
+    "name": "القدر",
+    "type": "Meccan"
+  },
+  {
+    "number": 98,
+    "start": 6130,
+    "verses": 8,
+    "name": "البينة",
+    "type": "Medinan"
+  },
+  {
+    "number": 99,
+    "start": 6138,
+    "verses": 8,
+    "name": "الزلزلة",
+    "type": "Medinan"
+  },
+  {
+    "number": 100,
+    "start": 6146,
+    "verses": 11,
+    "name": "العاديات",
+    "type": "Meccan"
+  },
+  {
+    "number": 101,
+    "start": 6157,
+    "verses": 11,
+    "name": "القارعة",
+    "type": "Meccan"
+  },
+  {
+    "number": 102,
+    "start": 6168,
+    "verses": 8,
+    "name": "التكاثر",
+    "type": "Meccan"
+  },
+  {
+    "number": 103,
+    "start": 6176,
+    "verses": 3,
+    "name": "العصر",
+    "type": "Meccan"
+  },
+  {
+    "number": 104,
+    "start": 6179,
+    "verses": 9,
+    "name": "الهمزة",
+    "type": "Meccan"
+  },
+  {
+    "number": 105,
+    "start": 6188,
+    "verses": 5,
+    "name": "الفيل",
+    "type": "Meccan"
+  },
+  {
+    "number": 106,
+    "start": 6193,
+    "verses": 4,
+    "name": "قريش",
+    "type": "Meccan"
+  },
+  {
+    "number": 107,
+    "start": 6197,
+    "verses": 7,
+    "name": "الماعون",
+    "type": "Meccan"
+  },
+  {
+    "number": 108,
+    "start": 6204,
+    "verses": 3,
+    "name": "الكوثر",
+    "type": "Meccan"
+  },
+  {
+    "number": 109,
+    "start": 6207,
+    "verses": 6,
+    "name": "الكافرون",
+    "type": "Meccan"
+  },
+  {
+    "number": 110,
+    "start": 6213,
+    "verses": 3,
+    "name": "النصر",
+    "type": "Medinan"
+  },
+  {
+    "number": 111,
+    "start": 6216,
+    "verses": 5,
+    "name": "المسد",
+    "type": "Meccan"
+  },
+  {
+    "number": 112,
+    "start": 6221,
+    "verses": 4,
+    "name": "الإخلاص",
+    "type": "Meccan"
+  },
+  {
+    "number": 113,
+    "start": 6225,
+    "verses": 5,
+    "name": "الفلق",
+    "type": "Meccan"
+  },
+  {
+    "number": 114,
+    "start": 6230,
+    "verses": 6,
+    "name": "الناس",
+    "type": "Meccan"
+  }
+]

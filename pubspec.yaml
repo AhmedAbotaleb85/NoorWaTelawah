@@ -1,0 +1,67 @@
+name: azkaralyoum
+description: "A new Flutter project."
+publish_to: "none" # لا يتم نشر الحزمة على pub.dev
+
+version: 1.0.0+100
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  google_mobile_ads: ^9.1.0
+  flutter_local_notifications: ^17.0.0
+  permission_handler: ^11.0.1
+  android_intent_plus: ^6.0.0
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.3
+  audio_session: ^0.2.4
+  audio_service: ^0.18.18
+  just_audio: ^0.10.6
+  path_provider: ^2.1.6
+  geolocator: ^13.0.2
+  flutter_compass: ^0.8.1
+  adhan: ^2.0.0+1
+  hijri_core: ^1.1.0
+
+dependency_overrides:
+  # Avoid JNI-based Android path lookup triggering Context ClassNotFoundException.
+  path_provider_android: 2.2.22
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1 
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/AmiriQuran-Regular.ttf
+
+  assets:
+    - assets/data/azkar_sabah.json
+    - assets/data/azkar_masaa.json
+    - assets/data/azkar_al_istiqaz.json
+    - assets/data/azkar_al_nawm.json
+    - assets/data/athkar_audio.json
+    - assets/data/quran-uthmani.txt
+    - assets/data/quran-surahs.json
+    - assets/data/quran-mushaf-layout.json
+    - assets/data/quran_husary_moalim.json
+    - assets/images/
+
+# ✅ إعداد أيقونة التطبيق
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png" # ضع هنا مسار صورتك
+  adaptive_icon_background: "#0D1B2A" # خلفية أيقونة اندرويد (لون كحلي)
+  adaptive_icon_foreground: "assets/images/app_icon.png"
