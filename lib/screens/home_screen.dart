@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:azkaralyoum/screens/profile_screen.dart';
 import 'package:azkaralyoum/screens/quran_husary_moalim_screen.dart';
+import 'package:azkaralyoum/screens/quran_recitations_screen.dart';
 import 'package:azkaralyoum/screens/quran_screen.dart';
+import 'package:azkaralyoum/services/quran_repository.dart';
 import 'package:azkaralyoum/utils/ads_helper.dart';
 import 'package:azkaralyoum/utils/app_colors.dart';
 import 'package:azkaralyoum/utils/theme_controller.dart';
@@ -11,6 +13,7 @@ import 'package:azkaralyoum/widgets/share_app_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({this.themeController, super.key});
@@ -26,6 +29,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _isHandlingExit = false;
   late final ThemeController _themeController;
   late final bool _ownsThemeController;
+  QuranAyah? _lastReadAyah;
+  String? _lastReadSurahName;
 
   @override
   void initState() {
@@ -34,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _themeController = widget.themeController ?? ThemeController();
     WidgetsBinding.instance.addObserver(this);
     unawaited(_loadInterstitialAd());
+    unawaited(_loadLastRead());
   }
 
   @override
@@ -117,6 +123,129 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
   }
 
+  Future<void> _loadLastRead() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final reference = preferences.getString('quran_last_read');
+      if (reference == null) {
+        if (mounted) {
+          setState(() {
+            _lastReadAyah = null;
+            _lastReadSurahName = null;
+          });
+        }
+        return;
+      }
+
+      final repository = await QuranRepository.load();
+      final ayah = repository.ayahForReference(reference);
+      if (!mounted) return;
+      setState(() {
+        _lastReadAyah = ayah;
+        _lastReadSurahName = ayah == null
+            ? null
+            : repository.surahs[ayah.surahNumber - 1].name;
+      });
+    } on Exception catch (error, stackTrace) {
+      debugPrint(
+        'Could not load the last Quran reading position: $error\n$stackTrace',
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تعذر استعادة موضع القراءة')),
+        );
+      }
+    }
+  }
+
+  Future<void> _openQuranScreen({bool resumeLastRead = false}) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => QuranScreen(resumeLastReadOnStart: resumeLastRead),
+      ),
+    );
+    if (mounted) await _loadLastRead();
+  }
+
+  String _arabicNumber(int number) {
+    const digits = '٠١٢٣٤٥٦٧٨٩';
+    return number
+        .toString()
+        .split('')
+        .map((digit) => digits[int.parse(digit)])
+        .join();
+  }
+
+  Widget _buildContinueReadingCard() {
+    final ayah = _lastReadAyah;
+    final surahName = _lastReadSurahName;
+    if (ayah == null || surahName == null) return const SizedBox.shrink();
+
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDarkMode ? AppColors.nightInk : AppColors.paperInk;
+    final mutedColor = isDarkMode
+        ? AppColors.mutedNightInk
+        : AppColors.mutedPaperInk;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: isDarkMode ? AppColors.nightSurface : AppColors.goldTint,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: AppColors.gold.withValues(alpha: isDarkMode ? 0.3 : 0.45),
+        ),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.bookmark_rounded, color: AppColors.gold, size: 25),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'متابعة القراءة',
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  'سورة $surahName · آية ${_arabicNumber(ayah.number)}',
+                  style: TextStyle(color: mutedColor, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: FilledButton.icon(
+              onPressed: () =>
+                  unawaited(_openQuranScreen(resumeLastRead: true)),
+              icon: const Icon(Icons.arrow_back_rounded, size: 18),
+              label: const Text('متابعة'),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.gold,
+                foregroundColor: AppColors.navy,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
@@ -164,15 +293,36 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
                 child: ListView(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(16),
                   children: [
-                    const SizedBox(height: 16),
-                    Icon(
-                      Icons.menu_book_rounded,
-                      size: 64,
-                      color: AppColors.gold,
+                    const SizedBox(height: 20),
+                    Container(
+                      width: 90,
+                      height: 90,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(22),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.navy.withValues(alpha: 0.14),
+                            blurRadius: 22,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(22),
+                        child: Image.asset(
+                          'assets/images/banner.png',
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const Icon(
+                            Icons.menu_book_rounded,
+                            size: 64,
+                            color: AppColors.gold,
+                          ),
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 20),
                     Text(
                       'رفيقك مع القرآن',
                       textAlign: TextAlign.center,
@@ -184,23 +334,25 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'اختر القراءة من المصحف أو الاستماع للمصحف المعلّم',
+                      'تصفّح المصحف أو استمع للمصحف المعلّم وتلاوات الحصري',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: foregroundColor.withValues(alpha: 0.7),
                         fontSize: 15,
                       ),
                     ),
-                    const SizedBox(height: 32),
+                    if (_lastReadAyah != null) ...[
+                      const SizedBox(height: 24),
+                      _buildContinueReadingCard(),
+                      const SizedBox(height: 20),
+                    ] else
+                      const SizedBox(height: 32),
                     _QuranFeatureCard(
                       icon: Icons.menu_book_rounded,
                       title: 'القرآن للقراءة',
                       subtitle: 'تصفّح المصحف والسور والأجزاء',
-                      onTap: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const QuranScreen(),
-                        ),
-                      ),
+                      highlighted: true,
+                      onTap: () => unawaited(_openQuranScreen()),
                     ),
                     const SizedBox(height: 14),
                     _QuranFeatureCard(
@@ -210,6 +362,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       onTap: () => Navigator.of(context).push<void>(
                         MaterialPageRoute<void>(
                           builder: (_) => const QuranHusaryMoalimScreen(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    _QuranFeatureCard(
+                      icon: Icons.graphic_eq_rounded,
+                      title: 'التلاوات الصوتية',
+                      subtitle: 'الحصري مرتل، مجوّد، وبرواية ورش',
+                      onTap: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const QuranRecitationsScreen(),
                         ),
                       ),
                     ),
@@ -232,30 +395,71 @@ class _QuranFeatureCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.highlighted = false,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    final foregroundColor = isDarkMode
+    final cardColor = highlighted
+        ? AppColors.navy
+        : isDarkMode
+        ? AppColors.nightSurface
+        : AppColors.paperSurface;
+    final foregroundColor = highlighted
+        ? Colors.white
+        : isDarkMode
         ? AppColors.nightInk
         : AppColors.paperInk;
+    final mutedColor = highlighted
+        ? Colors.white.withValues(alpha: 0.78)
+        : foregroundColor.withValues(alpha: 0.7);
+    final iconBackground = highlighted
+        ? AppColors.gold.withValues(alpha: 0.18)
+        : isDarkMode
+        ? AppColors.nightNavy
+        : AppColors.goldTint;
 
     return Card(
-      color: isDarkMode ? AppColors.nightSurface : AppColors.paperSurface,
+      color: cardColor,
+      elevation: 2,
       clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: AppColors.gold.withValues(
+            alpha: highlighted
+                ? 0.8
+                : isDarkMode
+                ? 0.22
+                : 0.4,
+          ),
+        ),
+      ),
       child: ListTile(
         onTap: onTap,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 18,
           vertical: 12,
         ),
-        leading: Icon(icon, color: AppColors.gold, size: 30),
+        leading: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: iconBackground,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: AppColors.gold.withValues(alpha: highlighted ? 0.6 : 0.3),
+            ),
+          ),
+          child: Icon(icon, color: AppColors.gold, size: 27),
+        ),
         title: Text(
           title,
           style: TextStyle(
@@ -266,14 +470,11 @@ class _QuranFeatureCard extends StatelessWidget {
         ),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 4),
-          child: Text(
-            subtitle,
-            style: TextStyle(color: foregroundColor.withValues(alpha: 0.7)),
-          ),
+          child: Text(subtitle, style: TextStyle(color: mutedColor)),
         ),
         trailing: Icon(
           Icons.arrow_forward_ios,
-          color: foregroundColor,
+          color: highlighted ? AppColors.gold : foregroundColor,
           size: 18,
         ),
       ),

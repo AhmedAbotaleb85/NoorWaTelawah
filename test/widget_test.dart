@@ -79,6 +79,8 @@ void main() {
         isTrue,
       );
       expect(repository.surahs.last.name, 'الناس');
+      expect(repository.ayahForReference('2:142')?.number, 142);
+      expect(repository.ayahForReference('2:999'), isNull);
       expect(repository.pages, hasLength(QuranRepository.expectedPageCount));
       expect(repository.juzs, hasLength(QuranRepository.expectedJuzCount));
       expect(repository.pages.first.startIndex, 0);
@@ -189,6 +191,11 @@ void main() {
 
     expect(find.text('القرآن للقراءة'), findsOneWidget);
     expect(find.text('المصحف المعلّم'), findsOneWidget);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -450));
+    await tester.pumpAndSettle();
+    expect(find.text('التلاوات الصوتية'), findsOneWidget);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -450));
+    await tester.pumpAndSettle();
     expect(find.text('ادعُ أحبابك إلى الخير'), findsOneWidget);
     expect(find.byType(AdBannerBar), findsOneWidget);
     expect(find.text('أذكار اليوم'), findsNothing);

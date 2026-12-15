@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:azkaralyoum/services/quran_repository.dart';
 import 'package:azkaralyoum/screens/quran_mushaf_reader_screen.dart';
 import 'package:azkaralyoum/screens/quran_husary_moalim_screen.dart';
@@ -8,7 +10,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class QuranScreen extends StatefulWidget {
-  const QuranScreen({super.key});
+  const QuranScreen({this.resumeLastReadOnStart = false, super.key});
+
+  final bool resumeLastReadOnStart;
 
   @override
   State<QuranScreen> createState() => _QuranScreenState();
@@ -25,6 +29,7 @@ class _QuranScreenState extends State<QuranScreen>
   String _query = '';
   Object? _preferencesError;
   bool _isLoadingPreferences = true;
+  bool _didResumeLastRead = false;
 
   @override
   void initState() {
@@ -50,6 +55,9 @@ class _QuranScreenState extends State<QuranScreen>
         _preferencesError = null;
         _isLoadingPreferences = false;
       });
+      if (widget.resumeLastReadOnStart) {
+        unawaited(_resumeLastReadIfRequested());
+      }
     } catch (error, stackTrace) {
       debugPrint('Could not load Quran reading state: $error\n$stackTrace');
       if (!mounted) return;
@@ -79,6 +87,29 @@ class _QuranScreenState extends State<QuranScreen>
     final saved = await preferences.setString(_lastReadKey, ayah.reference);
     if (!saved) throw StateError('Could not save Quran reading position');
     if (mounted) setState(() => _lastRead = ayah.reference);
+  }
+
+  Future<void> _resumeLastReadIfRequested() async {
+    if (_didResumeLastRead) return;
+    _didResumeLastRead = true;
+
+    final reference = _lastRead;
+    if (reference == null) return;
+
+    try {
+      final repository = await _repositoryFuture;
+      final ayah = repository.ayahForReference(reference);
+      if (!mounted || ayah == null) return;
+      final surah = repository.surahs[ayah.surahNumber - 1];
+      await _openSurah(repository, surah, initialAyah: ayah.number);
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Could not resume Quran reading: $error\n$stackTrace');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تعذر استعادة موضع القراءة')),
+        );
+      }
+    }
   }
 
   Future<void> _openSurah(
@@ -182,7 +213,7 @@ class _QuranScreenState extends State<QuranScreen>
               )
               .toList(growable: false);
     final savedAyahs = _bookmarks
-        .map((reference) => _ayahFromReference(repository, reference))
+        .map(repository.ayahForReference)
         .whereType<QuranAyah>()
         .where(
           (ayah) =>
@@ -378,7 +409,7 @@ class _QuranScreenState extends State<QuranScreen>
   }
 
   Widget _buildContinueReading(QuranRepository repository) {
-    final ayah = _ayahFromReference(repository, _lastRead!);
+    final ayah = repository.ayahForReference(_lastRead!);
     if (ayah == null) return const SizedBox.shrink();
     final surah = repository.surahs[ayah.surahNumber - 1];
     return Material(
@@ -818,23 +849,6 @@ class _QuranScreenState extends State<QuranScreen>
       ),
     ),
   );
-
-  QuranAyah? _ayahFromReference(QuranRepository repository, String reference) {
-    final parts = reference.split(':');
-    if (parts.length != 2) return null;
-    final surahNumber = int.tryParse(parts[0]);
-    final ayahNumber = int.tryParse(parts[1]);
-    if (surahNumber == null ||
-        ayahNumber == null ||
-        surahNumber < 1 ||
-        surahNumber > 114 ||
-        ayahNumber < 1) {
-      return null;
-    }
-    final surahAyahs = repository.ayahs[surahNumber];
-    if (surahAyahs == null || ayahNumber > surahAyahs.length) return null;
-    return surahAyahs[ayahNumber - 1];
-  }
 
   String _arabicNumber(int number) {
     const digits = '٠١٢٣٤٥٦٧٨٩';

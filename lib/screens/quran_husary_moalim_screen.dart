@@ -40,7 +40,18 @@ class QuranMoalimSurah {
 }
 
 class QuranHusaryMoalimScreen extends StatefulWidget {
-  const QuranHusaryMoalimScreen({super.key});
+  const QuranHusaryMoalimScreen({
+    this.assetPath = 'assets/data/quran_husary_moalim.json',
+    this.screenTitle = 'المصحف المعلم',
+    this.reciterLabel = 'الشيخ محمود خليل الحصري',
+    this.audioDirectoryName = 'quran_moalim_audio',
+    super.key,
+  });
+
+  final String assetPath;
+  final String screenTitle;
+  final String reciterLabel;
+  final String audioDirectoryName;
 
   @override
   State<QuranHusaryMoalimScreen> createState() =>
@@ -48,8 +59,9 @@ class QuranHusaryMoalimScreen extends StatefulWidget {
 }
 
 class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
-  static const _assetPath = 'assets/data/quran_husary_moalim.json';
   static const _gold = AppColors.gold;
+
+  String get _albumName => '${widget.screenTitle} - ${widget.reciterLabel}';
 
   List<QuranMoalimSurah> _surahs = [];
   QuranMoalimSurah? _selectedSurah;
@@ -86,7 +98,7 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
     });
 
     try {
-      final response = await rootBundle.loadString(_assetPath);
+      final response = await rootBundle.loadString(widget.assetPath);
       final decoded = jsonDecode(response);
       if (decoded is! List) {
         throw const FormatException('Quran Moalim data must be a JSON array');
@@ -129,7 +141,7 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
   Future<Directory> _createAudioDirectory() async {
     final supportDirectory = await getApplicationSupportDirectory();
     final directory = Directory(
-      '${supportDirectory.path}${Platform.pathSeparator}quran_moalim_audio',
+      '${supportDirectory.path}${Platform.pathSeparator}${widget.audioDirectoryName}',
     );
     await directory.create(recursive: true);
     return directory;
@@ -275,7 +287,7 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
             (surah) => MediaItem(
               id: surah.audioUrl,
               title: surah.name,
-              album: 'المصحف المعلم - الشيخ محمود خليل الحصري',
+              album: _albumName,
             ),
           )
           .toList(growable: false),
@@ -346,7 +358,7 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
       final mediaItem = MediaItem(
         id: surah.audioUrl,
         title: surah.name,
-        album: 'المصحف المعلم - الشيخ محمود خليل الحصري',
+        album: _albumName,
       );
       try {
         await handler.loadTrack(mediaItem, sourceId: localSourcePath);
@@ -469,8 +481,8 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
           foregroundColor: AppColors.gold,
           elevation: 0,
           centerTitle: true,
-          title: const Text(
-            'المصحف المعلم',
+          title: Text(
+            widget.screenTitle,
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
         ),
@@ -537,8 +549,7 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
                               final downloadError =
                                   _downloadErrors[surah.audioUrl];
                               final subtitles = <Widget>[
-                                if (isSelected)
-                                  const Text('الشيخ محمود خليل الحصري'),
+                                if (isSelected) Text(widget.reciterLabel),
                                 if (isDownloaded)
                                   const Text('تم التنزيل • متاح دون إنترنت'),
                                 if (downloadError != null)
@@ -647,7 +658,7 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('تعذر تحميل قائمة سور المصحف المعلم'),
+          Text('تعذر تحميل قائمة سور ${widget.screenTitle}'),
           const SizedBox(height: 12),
           FilledButton(
             onPressed: _loadSurahs,
@@ -669,31 +680,31 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
       ),
       borderRadius: BorderRadius.circular(22),
     ),
-    child: const Row(
+    child: Row(
       children: [
-        Icon(Icons.headphones_rounded, color: AppColors.gold, size: 30),
-        SizedBox(width: 12),
+        const Icon(Icons.headphones_rounded, color: AppColors.gold, size: 30),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'المصحف المعلم',
-                style: TextStyle(
+                widget.screenTitle,
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 3),
+              const SizedBox(height: 3),
               Text(
-                'الشيخ محمود خليل الحصري',
-                style: TextStyle(color: Colors.white70, fontSize: 13),
+                widget.reciterLabel,
+                style: const TextStyle(color: Colors.white70, fontSize: 13),
               ),
             ],
           ),
         ),
-        Icon(Icons.graphic_eq_rounded, color: AppColors.gold),
+        const Icon(Icons.graphic_eq_rounded, color: AppColors.gold),
       ],
     ),
   );
@@ -736,7 +747,7 @@ class _QuranHusaryMoalimScreenState extends State<QuranHusaryMoalimScreen> {
                           ),
                         ),
                         Text(
-                          'الشيخ محمود خليل الحصري',
+                          widget.reciterLabel,
                           style: TextStyle(
                             color: textColor.withValues(alpha: 0.65),
                             fontSize: 12,

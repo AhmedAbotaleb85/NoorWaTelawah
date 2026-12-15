@@ -56,6 +56,9 @@ flutter:
     - assets/data/quran-surahs.json
     - assets/data/quran-mushaf-layout.json
     - assets/data/quran_husary_moalim.json
+    - assets/data/quran_mahmoud_husary.json
+    - assets/data/quran_mahmoud_husary_mojawad.json
+    - assets/data/quran_mahmoud_husary_warsh.json
     - assets/images/
 
 # ✅ إعداد أيقونة التطبيق

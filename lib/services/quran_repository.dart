@@ -177,6 +177,24 @@ class QuranRepository {
   int globalIndexForAyah(QuranAyah ayah) =>
       surahs[ayah.surahNumber - 1].start + ayah.number - 1;
 
+  QuranAyah? ayahForReference(String reference) {
+    final parts = reference.split(':');
+    if (parts.length != 2) return null;
+    final surahNumber = int.tryParse(parts[0]);
+    final ayahNumber = int.tryParse(parts[1]);
+    if (surahNumber == null ||
+        ayahNumber == null ||
+        surahNumber < 1 ||
+        surahNumber > surahs.length ||
+        ayahNumber < 1) {
+      return null;
+    }
+
+    final surahAyahs = ayahs[surahNumber];
+    if (surahAyahs == null || ayahNumber > surahAyahs.length) return null;
+    return surahAyahs[ayahNumber - 1];
+  }
+
   QuranJuz juzForIndex(int globalIndex) {
     var low = 0;
     var high = juzs.length - 1;
