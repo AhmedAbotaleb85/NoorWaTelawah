@@ -334,7 +334,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'تصفّح المصحف أو استمع للمصحف المعلّم وتلاوات الحصري',
+                      'تصفّح المصحف أو استمع للمصحف المعلّم وتلاوات الحصري والمنشاوي',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: foregroundColor.withValues(alpha: 0.7),
@@ -369,7 +369,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     _QuranFeatureCard(
                       icon: Icons.graphic_eq_rounded,
                       title: 'التلاوات الصوتية',
-                      subtitle: 'الحصري مرتل، مجوّد، وبرواية ورش',
+                      subtitle: 'تلاوات الحصري والمنشاوي والمصحف المعلّم',
                       onTap: () => Navigator.of(context).push<void>(
                         MaterialPageRoute<void>(
                           builder: (_) => const QuranRecitationsScreen(),

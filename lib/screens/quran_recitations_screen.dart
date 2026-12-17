@@ -14,6 +14,7 @@ class QuranRecitationsScreen extends StatelessWidget {
       assetPath: 'assets/data/quran_mahmoud_husary.json',
       audioDirectoryName: 'quran_husary_murattal_audio',
       icon: Icons.menu_book_rounded,
+      imagePath: 'assets/images/husary.jpg',
     ),
     _QuranRecitation(
       title: 'الحصري مجوّد',
@@ -22,6 +23,7 @@ class QuranRecitationsScreen extends StatelessWidget {
       assetPath: 'assets/data/quran_mahmoud_husary_mojawad.json',
       audioDirectoryName: 'quran_husary_mujawwad_audio',
       icon: Icons.graphic_eq_rounded,
+      imagePath: 'assets/images/husary.jpg',
     ),
     _QuranRecitation(
       title: 'الحصري برواية ورش',
@@ -30,6 +32,34 @@ class QuranRecitationsScreen extends StatelessWidget {
       assetPath: 'assets/data/quran_mahmoud_husary_warsh.json',
       audioDirectoryName: 'quran_husary_warsh_audio',
       icon: Icons.auto_stories_rounded,
+      imagePath: 'assets/images/husary.jpg',
+    ),
+    _QuranRecitation(
+      title: 'المصحف المعلم',
+      reciterLabel: 'الشيخ محمود خليل الحصري',
+      subtitle: 'استمع وتعلّم تلاوة القرآن الكريم',
+      assetPath: 'assets/data/quran_husary_moalim.json',
+      audioDirectoryName: 'quran_moalim_audio',
+      icon: Icons.record_voice_over_rounded,
+      imagePath: 'assets/images/husary.jpg',
+    ),
+    _QuranRecitation(
+      title: 'المنشاوي مرتل',
+      reciterLabel: 'الشيخ محمد صديق المنشاوي • مرتل',
+      subtitle: 'تلاوة مرتلة للقرآن الكريم',
+      assetPath: 'assets/data/quran_muhammad_minshawi.json',
+      audioDirectoryName: 'quran_minshawi_murattal_audio',
+      icon: Icons.menu_book_rounded,
+      imagePath: 'assets/images/minshawi.jpg',
+    ),
+    _QuranRecitation(
+      title: 'المنشاوي مجوّد',
+      reciterLabel: 'الشيخ محمد صديق المنشاوي • مجوّد',
+      subtitle: 'تلاوة مجوّدة للقرآن الكريم',
+      assetPath: 'assets/data/quran_muhammad_minshawi_mojawwad.json',
+      audioDirectoryName: 'quran_minshawi_mujawwad_audio',
+      icon: Icons.graphic_eq_rounded,
+      imagePath: 'assets/images/minshawi.jpg',
     ),
   ];
 
@@ -53,7 +83,7 @@ class QuranRecitationsScreen extends StatelessWidget {
           foregroundColor: AppColors.gold,
           centerTitle: true,
           title: const Text(
-            'تلاوات الشيخ الحصري',
+            'تلاوات القرآن الكريم',
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
         ),
@@ -71,7 +101,7 @@ class QuranRecitationsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'استمع إلى السور أو نزّلها للاستماع دون إنترنت.',
+              'اختر القارئ والتلاوة، واستمع إلى السور أو نزّلها دون إنترنت.',
               style: TextStyle(color: mutedColor, fontSize: 14),
             ),
             const SizedBox(height: 18),
@@ -106,6 +136,7 @@ class _QuranRecitation {
     required this.assetPath,
     required this.audioDirectoryName,
     required this.icon,
+    required this.imagePath,
   });
 
   final String title;
@@ -114,6 +145,7 @@ class _QuranRecitation {
   final String assetPath;
   final String audioDirectoryName;
   final IconData icon;
+  final String imagePath;
 }
 
 class _RecitationCard extends StatelessWidget {
@@ -148,7 +180,16 @@ class _RecitationCard extends StatelessWidget {
           horizontal: 18,
           vertical: 10,
         ),
-        leading: Icon(recitation.icon, color: AppColors.gold, size: 28),
+        leading: ClipOval(
+          child: Image.asset(
+            recitation.imagePath,
+            width: 48,
+            height: 48,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) =>
+                Icon(recitation.icon, color: AppColors.gold, size: 28),
+          ),
+        ),
         title: Text(
           recitation.title,
           style: TextStyle(

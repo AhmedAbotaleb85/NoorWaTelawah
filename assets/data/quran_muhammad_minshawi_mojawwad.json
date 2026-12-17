@@ -1,0 +1,572 @@
+[
+  {
+    "number": 1,
+    "name": "سورة الفاتحة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/001.mp3"
+  },
+  {
+    "number": 2,
+    "name": "سورة البقرة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/002.mp3"
+  },
+  {
+    "number": 3,
+    "name": "سورة آل عمران",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/003.mp3"
+  },
+  {
+    "number": 4,
+    "name": "سورة النساء",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/004.mp3"
+  },
+  {
+    "number": 5,
+    "name": "سورة المائدة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/005.mp3"
+  },
+  {
+    "number": 6,
+    "name": "سورة الأنعام",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/006.mp3"
+  },
+  {
+    "number": 7,
+    "name": "سورة الأعراف",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/007.mp3"
+  },
+  {
+    "number": 8,
+    "name": "سورة الأنفال",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/008.mp3"
+  },
+  {
+    "number": 9,
+    "name": "سورة التوبة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/009.mp3"
+  },
+  {
+    "number": 10,
+    "name": "سورة يونس",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/010.mp3"
+  },
+  {
+    "number": 11,
+    "name": "سورة هود",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/011.mp3"
+  },
+  {
+    "number": 12,
+    "name": "سورة يوسف",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/012.mp3"
+  },
+  {
+    "number": 13,
+    "name": "سورة الرعد",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/013.mp3"
+  },
+  {
+    "number": 14,
+    "name": "سورة إبراهيم",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/014.mp3"
+  },
+  {
+    "number": 15,
+    "name": "سورة الحجر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/015.mp3"
+  },
+  {
+    "number": 16,
+    "name": "سورة النحل",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/016.mp3"
+  },
+  {
+    "number": 17,
+    "name": "سورة الإسراء",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/017.mp3"
+  },
+  {
+    "number": 18,
+    "name": "سورة الكهف",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/018.mp3"
+  },
+  {
+    "number": 19,
+    "name": "سورة مريم",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/019.mp3"
+  },
+  {
+    "number": 20,
+    "name": "سورة طه",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/020.mp3"
+  },
+  {
+    "number": 21,
+    "name": "سورة الأنبياء",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/021.mp3"
+  },
+  {
+    "number": 22,
+    "name": "سورة الحج",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/022.mp3"
+  },
+  {
+    "number": 23,
+    "name": "سورة المؤمنون",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/023.mp3"
+  },
+  {
+    "number": 24,
+    "name": "سورة النور",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/024.mp3"
+  },
+  {
+    "number": 25,
+    "name": "سورة الفرقان",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/025.mp3"
+  },
+  {
+    "number": 26,
+    "name": "سورة الشعراء",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/026.mp3"
+  },
+  {
+    "number": 27,
+    "name": "سورة النمل",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/027.mp3"
+  },
+  {
+    "number": 28,
+    "name": "سورة القصص",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/028.mp3"
+  },
+  {
+    "number": 29,
+    "name": "سورة العنكبوت",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/029.mp3"
+  },
+  {
+    "number": 30,
+    "name": "سورة الروم",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/030.mp3"
+  },
+  {
+    "number": 31,
+    "name": "سورة لقمان",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/031.mp3"
+  },
+  {
+    "number": 32,
+    "name": "سورة السجدة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/032.mp3"
+  },
+  {
+    "number": 33,
+    "name": "سورة الأحزاب",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/033.mp3"
+  },
+  {
+    "number": 34,
+    "name": "سورة سبأ",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/034.mp3"
+  },
+  {
+    "number": 35,
+    "name": "سورة فاطر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/035.mp3"
+  },
+  {
+    "number": 36,
+    "name": "سورة يس",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/036.mp3"
+  },
+  {
+    "number": 37,
+    "name": "سورة الصافات",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/037.mp3"
+  },
+  {
+    "number": 38,
+    "name": "سورة ص",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/038.mp3"
+  },
+  {
+    "number": 39,
+    "name": "سورة الزمر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/039.mp3"
+  },
+  {
+    "number": 40,
+    "name": "سورة غافر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/040.mp3"
+  },
+  {
+    "number": 41,
+    "name": "سورة فصلت",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/041.mp3"
+  },
+  {
+    "number": 42,
+    "name": "سورة الشورى",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/042.mp3"
+  },
+  {
+    "number": 43,
+    "name": "سورة الزخرف",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/043.mp3"
+  },
+  {
+    "number": 44,
+    "name": "سورة الدخان",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/044.mp3"
+  },
+  {
+    "number": 45,
+    "name": "سورة الجاثية",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/045.mp3"
+  },
+  {
+    "number": 46,
+    "name": "سورة الأحقاف",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/046.mp3"
+  },
+  {
+    "number": 47,
+    "name": "سورة محمد",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/047.mp3"
+  },
+  {
+    "number": 48,
+    "name": "سورة الفتح",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/048.mp3"
+  },
+  {
+    "number": 49,
+    "name": "سورة الحجرات",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/049.mp3"
+  },
+  {
+    "number": 50,
+    "name": "سورة ق",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/050.mp3"
+  },
+  {
+    "number": 51,
+    "name": "سورة الذاريات",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/051.mp3"
+  },
+  {
+    "number": 52,
+    "name": "سورة الطور",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/052.mp3"
+  },
+  {
+    "number": 53,
+    "name": "سورة النجم",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/053.mp3"
+  },
+  {
+    "number": 54,
+    "name": "سورة القمر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/054.mp3"
+  },
+  {
+    "number": 55,
+    "name": "سورة الرحمن",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/055.mp3"
+  },
+  {
+    "number": 56,
+    "name": "سورة الواقعة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/056.mp3"
+  },
+  {
+    "number": 57,
+    "name": "سورة الحديد",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/057.mp3"
+  },
+  {
+    "number": 58,
+    "name": "سورة المجادلة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/058.mp3"
+  },
+  {
+    "number": 59,
+    "name": "سورة الحشر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/059.mp3"
+  },
+  {
+    "number": 60,
+    "name": "سورة الممتحنة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/060.mp3"
+  },
+  {
+    "number": 61,
+    "name": "سورة الصف",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/061.mp3"
+  },
+  {
+    "number": 62,
+    "name": "سورة الجمعة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/062.mp3"
+  },
+  {
+    "number": 63,
+    "name": "سورة المنافقون",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/063.mp3"
+  },
+  {
+    "number": 64,
+    "name": "سورة التغابن",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/064.mp3"
+  },
+  {
+    "number": 65,
+    "name": "سورة الطلاق",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/065.mp3"
+  },
+  {
+    "number": 66,
+    "name": "سورة التحريم",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/066.mp3"
+  },
+  {
+    "number": 67,
+    "name": "سورة الملك",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/067.mp3"
+  },
+  {
+    "number": 68,
+    "name": "سورة القلم",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/068.mp3"
+  },
+  {
+    "number": 69,
+    "name": "سورة الحاقة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/069.mp3"
+  },
+  {
+    "number": 70,
+    "name": "سورة المعارج",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/070.mp3"
+  },
+  {
+    "number": 71,
+    "name": "سورة نوح",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/071.mp3"
+  },
+  {
+    "number": 72,
+    "name": "سورة الجن",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/072.mp3"
+  },
+  {
+    "number": 73,
+    "name": "سورة المزمل",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/073.mp3"
+  },
+  {
+    "number": 74,
+    "name": "سورة المدثر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/074.mp3"
+  },
+  {
+    "number": 75,
+    "name": "سورة القيامة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/075.mp3"
+  },
+  {
+    "number": 76,
+    "name": "سورة الإنسان",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/076.mp3"
+  },
+  {
+    "number": 77,
+    "name": "سورة المرسلات",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/077.mp3"
+  },
+  {
+    "number": 78,
+    "name": "سورة النبأ",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/078.mp3"
+  },
+  {
+    "number": 79,
+    "name": "سورة النازعات",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/079.mp3"
+  },
+  {
+    "number": 80,
+    "name": "سورة عبس",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/080.mp3"
+  },
+  {
+    "number": 81,
+    "name": "سورة التكوير",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/081.mp3"
+  },
+  {
+    "number": 82,
+    "name": "سورة الانفطار",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/082.mp3"
+  },
+  {
+    "number": 83,
+    "name": "سورة المطففين",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/083.mp3"
+  },
+  {
+    "number": 84,
+    "name": "سورة الانشقاق",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/084.mp3"
+  },
+  {
+    "number": 85,
+    "name": "سورة البروج",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/085.mp3"
+  },
+  {
+    "number": 86,
+    "name": "سورة الطارق",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/086.mp3"
+  },
+  {
+    "number": 87,
+    "name": "سورة الأعلى",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/087.mp3"
+  },
+  {
+    "number": 88,
+    "name": "سورة الغاشية",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/088.mp3"
+  },
+  {
+    "number": 89,
+    "name": "سورة الفجر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/089.mp3"
+  },
+  {
+    "number": 90,
+    "name": "سورة البلد",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/090.mp3"
+  },
+  {
+    "number": 91,
+    "name": "سورة الشمس",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/091.mp3"
+  },
+  {
+    "number": 92,
+    "name": "سورة الليل",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/092.mp3"
+  },
+  {
+    "number": 93,
+    "name": "سورة الضحى",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/093.mp3"
+  },
+  {
+    "number": 94,
+    "name": "سورة الشرح",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/094.mp3"
+  },
+  {
+    "number": 95,
+    "name": "سورة التين",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/095.mp3"
+  },
+  {
+    "number": 96,
+    "name": "سورة العلق",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/096.mp3"
+  },
+  {
+    "number": 97,
+    "name": "سورة القدر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/097.mp3"
+  },
+  {
+    "number": 98,
+    "name": "سورة البينة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/098.mp3"
+  },
+  {
+    "number": 99,
+    "name": "سورة الزلزلة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/099.mp3"
+  },
+  {
+    "number": 100,
+    "name": "سورة العاديات",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/100.mp3"
+  },
+  {
+    "number": 101,
+    "name": "سورة القارعة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/101.mp3"
+  },
+  {
+    "number": 102,
+    "name": "سورة التكاثر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/102.mp3"
+  },
+  {
+    "number": 103,
+    "name": "سورة العصر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/103.mp3"
+  },
+  {
+    "number": 104,
+    "name": "سورة الهمزة",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/104.mp3"
+  },
+  {
+    "number": 105,
+    "name": "سورة الفيل",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/105.mp3"
+  },
+  {
+    "number": 106,
+    "name": "سورة قريش",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/106.mp3"
+  },
+  {
+    "number": 107,
+    "name": "سورة الماعون",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/107.mp3"
+  },
+  {
+    "number": 108,
+    "name": "سورة الكوثر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/108.mp3"
+  },
+  {
+    "number": 109,
+    "name": "سورة الكافرون",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/109.mp3"
+  },
+  {
+    "number": 110,
+    "name": "سورة النصر",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/110.mp3"
+  },
+  {
+    "number": 111,
+    "name": "سورة المسد",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/111.mp3"
+  },
+  {
+    "number": 112,
+    "name": "سورة الإخلاص",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/112.mp3"
+  },
+  {
+    "number": 113,
+    "name": "سورة الفلق",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/113.mp3"
+  },
+  {
+    "number": 114,
+    "name": "سورة الناس",
+    "audio_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/114.mp3"
+  }
+]

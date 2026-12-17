@@ -21,7 +21,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Husary recitation choices load their surah catalogues', (
+  testWidgets('recitation choices load their surah catalogues', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MaterialApp(home: QuranRecitationsScreen()));
@@ -30,17 +30,36 @@ void main() {
       'الحصري مرتل',
       'الحصري مجوّد',
       'الحصري برواية ورش',
+      'المنشاوي مرتل',
+      'المنشاوي مجوّد',
     ]) {
+      await tester.scrollUntilVisible(
+        find.text(recitation),
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text(recitation));
-      await tester.pumpAndSettle();
+      for (
+        var frame = 0;
+        frame < 50 && find.text('سورة الفاتحة').evaluate().isEmpty;
+        frame++
+      ) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
 
       expect(find.text('سورة الفاتحة'), findsOneWidget, reason: recitation);
       expect(find.text(recitation), findsWidgets, reason: recitation);
 
-      await tester.pageBack();
+      Navigator.of(tester.element(find.byType(QuranHusaryMoalimScreen))).pop();
       await tester.pumpAndSettle();
     }
 
+    await tester.scrollUntilVisible(
+      find.text('المصحف المعلم'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('المصحف المعلم'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
