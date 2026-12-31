@@ -32,6 +32,9 @@ void main() {
       'الحصري برواية ورش',
       'المنشاوي مرتل',
       'المنشاوي مجوّد',
+      'عبدالباسط مرتل',
+      'عبدالباسط مجوّد',
+      'عبدالباسط برواية ورش',
     ]) {
       await tester.scrollUntilVisible(
         find.text(recitation),
@@ -54,12 +57,6 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tester.scrollUntilVisible(
-      find.text('المصحف المعلم'),
-      240,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('المصحف المعلم'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

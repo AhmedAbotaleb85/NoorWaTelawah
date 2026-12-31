@@ -61,6 +61,33 @@ class QuranRecitationsScreen extends StatelessWidget {
       icon: Icons.graphic_eq_rounded,
       imagePath: 'assets/images/minshawi.jpg',
     ),
+    _QuranRecitation(
+      title: 'عبدالباسط مرتل',
+      reciterLabel: 'الشيخ عبدالباسط عبدالصمد • مرتل',
+      subtitle: 'تلاوة مرتلة للقرآن الكريم',
+      assetPath: 'assets/data/quran_abdulbasit.json',
+      audioDirectoryName: 'quran_abdulbasit_murattal_audio',
+      icon: Icons.menu_book_rounded,
+      imagePath: 'assets/images/abdelbaset.jpg',
+    ),
+    _QuranRecitation(
+      title: 'عبدالباسط مجوّد',
+      reciterLabel: 'الشيخ عبدالباسط عبدالصمد • مجوّد',
+      subtitle: 'تلاوة مجوّدة للقرآن الكريم',
+      assetPath: 'assets/data/quran_abdulbasit_mjwd.json',
+      audioDirectoryName: 'quran_abdulbasit_mujawwad_audio',
+      icon: Icons.graphic_eq_rounded,
+      imagePath: 'assets/images/abdelbaset.jpg',
+    ),
+    _QuranRecitation(
+      title: 'عبدالباسط برواية ورش',
+      reciterLabel: 'الشيخ عبدالباسط عبدالصمد • رواية ورش',
+      subtitle: 'القرآن الكريم برواية ورش عن نافع',
+      assetPath: 'assets/data/quran_abdulbasit_warsh.json',
+      audioDirectoryName: 'quran_abdulbasit_warsh_audio',
+      icon: Icons.auto_stories_rounded,
+      imagePath: 'assets/images/abdelbaset.jpg',
+    ),
   ];
 
   @override

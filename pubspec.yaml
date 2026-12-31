@@ -2,7 +2,7 @@ name: azkaralyoum
 description: "A new Flutter project."
 publish_to: "none" # لا يتم نشر الحزمة على pub.dev
 
-version: 1.0.1+101
+version: 1.0.2+102
 
 environment:
   sdk: ^3.9.2
@@ -61,6 +61,9 @@ flutter:
     - assets/data/quran_mahmoud_husary_warsh.json
     - assets/data/quran_muhammad_minshawi.json
     - assets/data/quran_muhammad_minshawi_mojawwad.json
+    - assets/data/quran_abdulbasit.json
+    - assets/data/quran_abdulbasit_mjwd.json
+    - assets/data/quran_abdulbasit_warsh.json
     - assets/images/
 
 # ✅ إعداد أيقونة التطبيق

@@ -1,0 +1,572 @@
+[
+  {
+    "number": 1,
+    "name": "سورة الفاتحة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/001.mp3"
+  },
+  {
+    "number": 2,
+    "name": "سورة البقرة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/002.mp3"
+  },
+  {
+    "number": 3,
+    "name": "سورة آل عمران",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/003.mp3"
+  },
+  {
+    "number": 4,
+    "name": "سورة النساء",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/004.mp3"
+  },
+  {
+    "number": 5,
+    "name": "سورة المائدة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/005.mp3"
+  },
+  {
+    "number": 6,
+    "name": "سورة الأنعام",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/006.mp3"
+  },
+  {
+    "number": 7,
+    "name": "سورة الأعراف",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/007.mp3"
+  },
+  {
+    "number": 8,
+    "name": "سورة الأنفال",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/008.mp3"
+  },
+  {
+    "number": 9,
+    "name": "سورة التوبة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/009.mp3"
+  },
+  {
+    "number": 10,
+    "name": "سورة يونس",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/010.mp3"
+  },
+  {
+    "number": 11,
+    "name": "سورة هود",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/011.mp3"
+  },
+  {
+    "number": 12,
+    "name": "سورة يوسف",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/012.mp3"
+  },
+  {
+    "number": 13,
+    "name": "سورة الرعد",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/013.mp3"
+  },
+  {
+    "number": 14,
+    "name": "سورة إبراهيم",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/014.mp3"
+  },
+  {
+    "number": 15,
+    "name": "سورة الحجر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/015.mp3"
+  },
+  {
+    "number": 16,
+    "name": "سورة النحل",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/016.mp3"
+  },
+  {
+    "number": 17,
+    "name": "سورة الإسراء",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/017.mp3"
+  },
+  {
+    "number": 18,
+    "name": "سورة الكهف",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/018.mp3"
+  },
+  {
+    "number": 19,
+    "name": "سورة مريم",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/019.mp3"
+  },
+  {
+    "number": 20,
+    "name": "سورة طه",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/020.mp3"
+  },
+  {
+    "number": 21,
+    "name": "سورة الأنبياء",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/021.mp3"
+  },
+  {
+    "number": 22,
+    "name": "سورة الحج",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/022.mp3"
+  },
+  {
+    "number": 23,
+    "name": "سورة المؤمنون",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/023.mp3"
+  },
+  {
+    "number": 24,
+    "name": "سورة النور",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/024.mp3"
+  },
+  {
+    "number": 25,
+    "name": "سورة الفرقان",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/025.mp3"
+  },
+  {
+    "number": 26,
+    "name": "سورة الشعراء",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/026.mp3"
+  },
+  {
+    "number": 27,
+    "name": "سورة النمل",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/027.mp3"
+  },
+  {
+    "number": 28,
+    "name": "سورة القصص",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/028.mp3"
+  },
+  {
+    "number": 29,
+    "name": "سورة العنكبوت",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/029.mp3"
+  },
+  {
+    "number": 30,
+    "name": "سورة الروم",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/030.mp3"
+  },
+  {
+    "number": 31,
+    "name": "سورة لقمان",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/031.mp3"
+  },
+  {
+    "number": 32,
+    "name": "سورة السجدة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/032.mp3"
+  },
+  {
+    "number": 33,
+    "name": "سورة الأحزاب",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/033.mp3"
+  },
+  {
+    "number": 34,
+    "name": "سورة سبأ",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/034.mp3"
+  },
+  {
+    "number": 35,
+    "name": "سورة فاطر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/035.mp3"
+  },
+  {
+    "number": 36,
+    "name": "سورة يس",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/036.mp3"
+  },
+  {
+    "number": 37,
+    "name": "سورة الصافات",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/037.mp3"
+  },
+  {
+    "number": 38,
+    "name": "سورة ص",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/038.mp3"
+  },
+  {
+    "number": 39,
+    "name": "سورة الزمر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/039.mp3"
+  },
+  {
+    "number": 40,
+    "name": "سورة غافر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/040.mp3"
+  },
+  {
+    "number": 41,
+    "name": "سورة فصلت",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/041.mp3"
+  },
+  {
+    "number": 42,
+    "name": "سورة الشورى",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/042.mp3"
+  },
+  {
+    "number": 43,
+    "name": "سورة الزخرف",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/043.mp3"
+  },
+  {
+    "number": 44,
+    "name": "سورة الدخان",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/044.mp3"
+  },
+  {
+    "number": 45,
+    "name": "سورة الجاثية",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/045.mp3"
+  },
+  {
+    "number": 46,
+    "name": "سورة الأحقاف",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/046.mp3"
+  },
+  {
+    "number": 47,
+    "name": "سورة محمد",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/047.mp3"
+  },
+  {
+    "number": 48,
+    "name": "سورة الفتح",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/048.mp3"
+  },
+  {
+    "number": 49,
+    "name": "سورة الحجرات",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/049.mp3"
+  },
+  {
+    "number": 50,
+    "name": "سورة ق",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/050.mp3"
+  },
+  {
+    "number": 51,
+    "name": "سورة الذاريات",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/051.mp3"
+  },
+  {
+    "number": 52,
+    "name": "سورة الطور",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/052.mp3"
+  },
+  {
+    "number": 53,
+    "name": "سورة النجم",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/053.mp3"
+  },
+  {
+    "number": 54,
+    "name": "سورة القمر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/054.mp3"
+  },
+  {
+    "number": 55,
+    "name": "سورة الرحمن",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/055.mp3"
+  },
+  {
+    "number": 56,
+    "name": "سورة الواقعة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/056.mp3"
+  },
+  {
+    "number": 57,
+    "name": "سورة الحديد",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/057.mp3"
+  },
+  {
+    "number": 58,
+    "name": "سورة المجادلة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/058.mp3"
+  },
+  {
+    "number": 59,
+    "name": "سورة الحشر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/059.mp3"
+  },
+  {
+    "number": 60,
+    "name": "سورة الممتحنة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/060.mp3"
+  },
+  {
+    "number": 61,
+    "name": "سورة الصف",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/061.mp3"
+  },
+  {
+    "number": 62,
+    "name": "سورة الجمعة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/062.mp3"
+  },
+  {
+    "number": 63,
+    "name": "سورة المنافقون",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/063.mp3"
+  },
+  {
+    "number": 64,
+    "name": "سورة التغابن",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/064.mp3"
+  },
+  {
+    "number": 65,
+    "name": "سورة الطلاق",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/065.mp3"
+  },
+  {
+    "number": 66,
+    "name": "سورة التحريم",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/066.mp3"
+  },
+  {
+    "number": 67,
+    "name": "سورة الملك",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/067.mp3"
+  },
+  {
+    "number": 68,
+    "name": "سورة القلم",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/068.mp3"
+  },
+  {
+    "number": 69,
+    "name": "سورة الحاقة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/069.mp3"
+  },
+  {
+    "number": 70,
+    "name": "سورة المعارج",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/070.mp3"
+  },
+  {
+    "number": 71,
+    "name": "سورة نوح",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/071.mp3"
+  },
+  {
+    "number": 72,
+    "name": "سورة الجن",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/072.mp3"
+  },
+  {
+    "number": 73,
+    "name": "سورة المزمل",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/073.mp3"
+  },
+  {
+    "number": 74,
+    "name": "سورة المدثر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/074.mp3"
+  },
+  {
+    "number": 75,
+    "name": "سورة القيامة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/075.mp3"
+  },
+  {
+    "number": 76,
+    "name": "سورة الإنسان",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/076.mp3"
+  },
+  {
+    "number": 77,
+    "name": "سورة المرسلات",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/077.mp3"
+  },
+  {
+    "number": 78,
+    "name": "سورة النبأ",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/078.mp3"
+  },
+  {
+    "number": 79,
+    "name": "سورة النازعات",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/079.mp3"
+  },
+  {
+    "number": 80,
+    "name": "سورة عبس",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/080.mp3"
+  },
+  {
+    "number": 81,
+    "name": "سورة التكوير",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/081.mp3"
+  },
+  {
+    "number": 82,
+    "name": "سورة الانفطار",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/082.mp3"
+  },
+  {
+    "number": 83,
+    "name": "سورة المطففين",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/083.mp3"
+  },
+  {
+    "number": 84,
+    "name": "سورة الانشقاق",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/084.mp3"
+  },
+  {
+    "number": 85,
+    "name": "سورة البروج",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/085.mp3"
+  },
+  {
+    "number": 86,
+    "name": "سورة الطارق",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/086.mp3"
+  },
+  {
+    "number": 87,
+    "name": "سورة الأعلى",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/087.mp3"
+  },
+  {
+    "number": 88,
+    "name": "سورة الغاشية",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/088.mp3"
+  },
+  {
+    "number": 89,
+    "name": "سورة الفجر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/089.mp3"
+  },
+  {
+    "number": 90,
+    "name": "سورة البلد",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/090.mp3"
+  },
+  {
+    "number": 91,
+    "name": "سورة الشمس",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/091.mp3"
+  },
+  {
+    "number": 92,
+    "name": "سورة الليل",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/092.mp3"
+  },
+  {
+    "number": 93,
+    "name": "سورة الضحى",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/093.mp3"
+  },
+  {
+    "number": 94,
+    "name": "سورة الشرح",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/094.mp3"
+  },
+  {
+    "number": 95,
+    "name": "سورة التين",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/095.mp3"
+  },
+  {
+    "number": 96,
+    "name": "سورة العلق",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/096.mp3"
+  },
+  {
+    "number": 97,
+    "name": "سورة القدر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/097.mp3"
+  },
+  {
+    "number": 98,
+    "name": "سورة البينة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/098.mp3"
+  },
+  {
+    "number": 99,
+    "name": "سورة الزلزلة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/099.mp3"
+  },
+  {
+    "number": 100,
+    "name": "سورة العاديات",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/100.mp3"
+  },
+  {
+    "number": 101,
+    "name": "سورة القارعة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/101.mp3"
+  },
+  {
+    "number": 102,
+    "name": "سورة التكاثر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/102.mp3"
+  },
+  {
+    "number": 103,
+    "name": "سورة العصر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/103.mp3"
+  },
+  {
+    "number": 104,
+    "name": "سورة الهمزة",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/104.mp3"
+  },
+  {
+    "number": 105,
+    "name": "سورة الفيل",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/105.mp3"
+  },
+  {
+    "number": 106,
+    "name": "سورة قريش",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/106.mp3"
+  },
+  {
+    "number": 107,
+    "name": "سورة الماعون",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/107.mp3"
+  },
+  {
+    "number": 108,
+    "name": "سورة الكوثر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/108.mp3"
+  },
+  {
+    "number": 109,
+    "name": "سورة الكافرون",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/109.mp3"
+  },
+  {
+    "number": 110,
+    "name": "سورة النصر",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/110.mp3"
+  },
+  {
+    "number": 111,
+    "name": "سورة المسد",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/111.mp3"
+  },
+  {
+    "number": 112,
+    "name": "سورة الإخلاص",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/112.mp3"
+  },
+  {
+    "number": 113,
+    "name": "سورة الفلق",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/113.mp3"
+  },
+  {
+    "number": 114,
+    "name": "سورة الناس",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Abdulbasit_Warsh/114.mp3"
+  }
+]
