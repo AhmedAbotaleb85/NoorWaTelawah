@@ -218,7 +218,6 @@ class MushafSurahBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       margin: const EdgeInsets.fromLTRB(2, 8, 2, 6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -240,12 +239,7 @@ class MushafSurahBanner extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: CustomPaint(
-              painter: _SurahCartouchePainter(
-                color: color,
-                fillColor: isDark
-                    ? MushafPalette.nightSurface
-                    : AppColors.paperSurface,
-              ),
+              painter: _SurahCartouchePainter(color: color),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
@@ -309,10 +303,9 @@ class _DiamondDot extends StatelessWidget {
 }
 
 class _SurahCartouchePainter extends CustomPainter {
-  const _SurahCartouchePainter({required this.color, required this.fillColor});
+  const _SurahCartouchePainter({required this.color});
 
   final Color color;
-  final Color fillColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -327,7 +320,7 @@ class _SurahCartouchePainter extends CustomPainter {
       ..close();
 
     final fillPaint = Paint()
-      ..color = fillColor
+      ..color = Colors.white.withValues(alpha: 0.72)
       ..style = PaintingStyle.fill;
     final strokePaint = Paint()
       ..color = color.withValues(alpha: 0.75)
@@ -340,7 +333,7 @@ class _SurahCartouchePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SurahCartouchePainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.fillColor != fillColor;
+      oldDelegate.color != color;
 }
 
 /// Ornamental scalloped rosette marker for the end of each Ayah.
@@ -350,7 +343,6 @@ class MushafAyahMarker extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.color = MushafPalette.primary,
-    this.numberColor = MushafPalette.primary,
     super.key,
   });
 
@@ -358,7 +350,6 @@ class MushafAyahMarker extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
   final Color color;
-  final Color numberColor;
 
   @override
   Widget build(BuildContext context) {
@@ -374,8 +365,9 @@ class MushafAyahMarker extends StatelessWidget {
           child: Center(
             child: Text(
               numberArabic,
+              textScaler: TextScaler.noScaling,
               style: TextStyle(
-                color: numberColor,
+                color: selected ? Colors.white : color,
                 fontSize: numberArabic.length >= 3 ? 9.5 : 10.5,
                 fontWeight: FontWeight.bold,
                 height: 1,

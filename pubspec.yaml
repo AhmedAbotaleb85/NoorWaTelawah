@@ -2,7 +2,7 @@ name: azkaralyoum
 description: "A new Flutter project."
 publish_to: "none" # لا يتم نشر الحزمة على pub.dev
 
-version: 1.0.0+100
+version: 1.0.1+101
 
 environment:
   sdk: ^3.9.2

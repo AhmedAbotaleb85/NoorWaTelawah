@@ -160,7 +160,7 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final outerBg = isDark ? MushafPalette.outerDark : MushafPalette.outerLight;
     final controlForeground = isDark
-        ? MushafPalette.nightInk
+        ? const Color(0xFFE5EEE8)
         : MushafPalette.ink;
     final page = widget.repository.pages[_pageIndex];
     final firstAyah = widget.repository.allAyahs[page.startIndex];
@@ -259,7 +259,7 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
                       ? Icons.light_mode_rounded
                       : Icons.light_mode_outlined,
                   color: _keepScreenOn
-                      ? MushafPalette.gold
+                      ? const Color(0xFFF0C879)
                       : Colors.white.withValues(alpha: 0.72),
                 ),
               ),
@@ -271,7 +271,6 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
   }
 
   Widget _buildPaperPage(QuranPage page) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final juz = widget.repository.juzForIndex(page.startIndex);
     final hizb = widget.repository.hizbForIndex(page.startIndex);
     final quarter = widget.repository.quarterForIndex(page.startIndex);
@@ -280,18 +279,12 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: isDark
-                ? const [
-                    MushafPalette.outerDark,
-                    MushafPalette.nightSurface,
-                    MushafPalette.outerDark,
-                  ]
-                : const [
-                    MushafPalette.paperTop,
-                    MushafPalette.paperMid,
-                    MushafPalette.paperBottom,
-                  ],
+          gradient: const LinearGradient(
+            colors: [
+              MushafPalette.paperTop,
+              MushafPalette.paperMid,
+              MushafPalette.paperBottom,
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -306,7 +299,7 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
         ),
         child: CustomPaint(
           painter: const MushafPageFramePainter(
-            accentColor: MushafPalette.gold,
+            accentColor: MushafPalette.primary,
           ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
@@ -331,8 +324,6 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
   }
 
   Widget _buildPageText(QuranPage page) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final ornamentColor = isDark ? MushafPalette.gold : MushafPalette.primary;
     final juzStarts = {
       for (final juz in widget.repository.juzs) juz.startIndex: juz,
     };
@@ -362,17 +353,16 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
                   ..._buildAyahTextSpans(ayah),
                   WidgetSpan(
                     alignment: PlaceholderAlignment.middle,
-                    child: MushafAyahMarker(
-                      numberArabic: _arabicNumber(ayah.number),
-                      selected: _selectedAyah.reference == ayah.reference,
-                      color: MushafPalette.gold,
-                      numberColor: isDark
-                          ? MushafPalette.nightInk
-                          : MushafPalette.primary,
-                      onTap: () {
-                        setState(() => _selectedAyah = ayah);
-                        _queueReadingPosition(ayah);
-                      },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: MushafAyahMarker(
+                        numberArabic: _arabicNumber(ayah.number),
+                        selected: _selectedAyah.reference == ayah.reference,
+                        onTap: () {
+                          setState(() => _selectedAyah = ayah);
+                          _queueReadingPosition(ayah);
+                        },
+                      ),
                     ),
                   ),
                   if (widget.repository.sajdahByIndex[widget.repository
@@ -388,18 +378,18 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
                             vertical: 1.5,
                           ),
                           decoration: BoxDecoration(
-                            color: isDark
-                                ? MushafPalette.nightSurface
-                                : MushafPalette.primarySoft,
+                            color: MushafPalette.primarySoft,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: ornamentColor.withValues(alpha: 0.5),
+                              color: MushafPalette.primary.withValues(
+                                alpha: 0.5,
+                              ),
                             ),
                           ),
                           child: Text(
                             '۩ ${widget.repository.sajdahByIndex[widget.repository.globalIndexForAyah(ayah)]!.typeLabel}',
-                            style: TextStyle(
-                              color: ornamentColor,
+                            style: const TextStyle(
+                              color: MushafPalette.primary,
                               fontSize: 10.5,
                               fontWeight: FontWeight.bold,
                             ),
@@ -407,12 +397,13 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
                         ),
                       ),
                     ),
-                  const TextSpan(text: ' '),
+                  const TextSpan(text: ' ', style: _ayahBaseStyle),
                 ],
               ],
             ),
             textAlign: TextAlign.justify,
             textDirection: TextDirection.rtl,
+            textScaler: TextScaler.noScaling,
           ),
         ),
       );
@@ -441,7 +432,6 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
               surahName: surah.name,
               surahNumberArabic: _arabicNumber(surah.number),
               revelationLabel: surah.revelationLabel,
-              color: ornamentColor,
             ),
           );
           if (surah.number != 1 && surah.number != 9) {
@@ -459,31 +449,30 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
     );
   }
 
+  static const TextStyle _ayahBaseStyle = TextStyle(
+    color: MushafPalette.ink,
+    fontFamily: 'AmiriQuran',
+    fontSize: 23.5,
+    height: 1.85,
+  );
+
   List<InlineSpan> _buildAyahTextSpans(QuranAyah ayah) {
     final text = _displayAyahText(ayah);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = MushafPalette.gold;
-    final baseStyle = TextStyle(
-      color: isDark ? MushafPalette.nightInk : MushafPalette.ink,
-      fontFamily: 'AmiriQuran',
-      fontSize: 23.5,
-      height: 1.85,
-    );
     if (!text.contains('۩')) {
-      return [TextSpan(text: '$text ', style: baseStyle)];
+      return [TextSpan(text: '$text ', style: _ayahBaseStyle)];
     }
     final parts = text.split('۩');
     final spans = <InlineSpan>[];
     for (var i = 0; i < parts.length; i++) {
       if (parts[i].isNotEmpty) {
-        spans.add(TextSpan(text: parts[i], style: baseStyle));
+        spans.add(TextSpan(text: parts[i], style: _ayahBaseStyle));
       }
       if (i < parts.length - 1) {
         spans.add(
-          TextSpan(
+          const TextSpan(
             text: '۩',
             style: TextStyle(
-              color: accent,
+              color: MushafPalette.primary,
               fontFamily: 'AmiriQuran',
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -493,7 +482,7 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
         );
       }
     }
-    spans.add(TextSpan(text: ' ', style: baseStyle));
+    spans.add(const TextSpan(text: ' ', style: _ayahBaseStyle));
     return spans;
   }
 
@@ -509,14 +498,13 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
   }
 
   Widget _buildBasmala() {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Padding(
-      padding: const EdgeInsets.only(top: 2, bottom: 6),
+    return const Padding(
+      padding: EdgeInsets.only(top: 2, bottom: 6),
       child: Text(
         _basmala,
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: isDark ? MushafPalette.nightInk : MushafPalette.ink,
+          color: MushafPalette.ink,
           fontFamily: 'AmiriQuran',
           fontSize: 22,
           height: 1.45,
@@ -530,12 +518,6 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
     QuranHizb? hizb,
     QuranHizbQuarter? quarter,
   }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = MushafPalette.gold;
-    final labelColor = isDark ? MushafPalette.nightInk : MushafPalette.primary;
-    final badgeColor = isDark
-        ? MushafPalette.nightSurface
-        : MushafPalette.primarySoft;
     final parts = <String>[
       if (juz != null) 'الجزء ${_arabicNumber(juz.number)}',
       if (hizb != null) 'الحزب ${_arabicNumber(hizb.number)}',
@@ -550,7 +532,7 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
         children: [
           Expanded(
             child: Divider(
-              color: accent.withValues(alpha: 0.55),
+              color: MushafPalette.primary.withValues(alpha: 0.35),
               thickness: 0.9,
             ),
           ),
@@ -558,25 +540,27 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
             margin: const EdgeInsets.symmetric(horizontal: 8),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(
-              color: badgeColor,
+              color: MushafPalette.primarySoft,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: accent.withValues(alpha: 0.5)),
+              border: Border.all(
+                color: MushafPalette.primary.withValues(alpha: 0.45),
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                const Text(
                   '۞ ',
                   style: TextStyle(
-                    color: accent,
+                    color: MushafPalette.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   parts.join(' · '),
-                  style: TextStyle(
-                    color: labelColor,
+                  style: const TextStyle(
+                    color: MushafPalette.primary,
                     fontSize: 11.5,
                     fontWeight: FontWeight.bold,
                   ),
@@ -586,7 +570,7 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
           ),
           Expanded(
             child: Divider(
-              color: accent.withValues(alpha: 0.55),
+              color: MushafPalette.primary.withValues(alpha: 0.35),
               thickness: 0.9,
             ),
           ),
@@ -601,8 +585,6 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
     QuranHizb hizb,
     QuranHizbQuarter quarter,
   ) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = isDark ? MushafPalette.gold : MushafPalette.primary;
     final hizbText = quarter.quarterInHizb == 0
         ? 'الحزب ${_arabicNumber(hizb.number)}'
         : 'الحزب ${_arabicNumber(hizb.number)} · ${quarter.quarterLabel}';
@@ -611,15 +593,18 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
       padding: const EdgeInsets.only(top: 6),
       decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(color: accent.withValues(alpha: 0.4), width: 0.8),
+          top: BorderSide(
+            color: MushafPalette.primary.withValues(alpha: 0.2),
+            width: 0.8,
+          ),
         ),
       ),
       child: Row(
         children: [
           Text(
             'الجزء ${_arabicNumber(juz.number)}',
-            style: TextStyle(
-              color: accent,
+            style: const TextStyle(
+              color: MushafPalette.primary,
               fontSize: 11,
               fontWeight: FontWeight.w700,
             ),
@@ -628,8 +613,8 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
             child: Text(
               _arabicNumber(pageNumber),
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: accent,
+              style: const TextStyle(
+                color: MushafPalette.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -637,8 +622,8 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
           ),
           Text(
             hizbText,
-            style: TextStyle(
-              color: accent,
+            style: const TextStyle(
+              color: MushafPalette.primary,
               fontSize: 11,
               fontWeight: FontWeight.w700,
             ),
@@ -649,8 +634,6 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
   }
 
   Widget _buildReadingActions(Color foreground, bool isBookmarked) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = isDark ? MushafPalette.gold : MushafPalette.primary;
     final surah = widget.repository.surahs[_selectedAyah.surahNumber - 1];
     final hizb = widget.repository.hizbForIndex(
       widget.repository.globalIndexForAyah(_selectedAyah),
@@ -678,14 +661,17 @@ class _QuranMushafReaderScreenState extends State<QuranMushafReaderScreen> {
               isBookmarked
                   ? Icons.bookmark_rounded
                   : Icons.bookmark_border_rounded,
-              color: accent,
+              color: MushafPalette.primary,
             ),
           ),
           IconButton(
             tooltip: 'حفظ موضع القراءة',
             visualDensity: VisualDensity.compact,
             onPressed: _saveSelectedPosition,
-            icon: Icon(Icons.my_location_rounded, color: accent),
+            icon: const Icon(
+              Icons.my_location_rounded,
+              color: MushafPalette.primary,
+            ),
           ),
         ],
       ),

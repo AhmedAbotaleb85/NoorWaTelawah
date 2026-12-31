@@ -228,7 +228,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     _buildInfoTile(
                       icon: Icons.info_outline,
                       title: 'الإصدار',
-                      trailing: '1.0.0',
+                      trailing: '1.0.1',
                     ),
                     const SizedBox(height: 30),
 
